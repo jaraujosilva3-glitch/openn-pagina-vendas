@@ -944,7 +944,9 @@ function enviarLead() {
     limparErros();
     if(!nome||nome.split(/\s+/).filter(function(p){return p.length>1;}).length<2){marcarErro('lead-nome','Informe seu nome e sobrenome.');return;}
     if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){marcarErro('lead-email','Informe um e-mail valido.');return;}
-    if(tel.replace(/\D/g,'').length<10){marcarErro('lead-telefone','Informe seu WhatsApp com DDD.');return;}
+    var telDigits=tel.replace(/\D/g,'');
+    if(telDigits.length<10){marcarErro('lead-telefone','Informe seu WhatsApp com DDD.');return;}
+    if(/^(\d)\1+$/.test(telDigits)){marcarErro('lead-telefone','Informe um número de WhatsApp válido.');return;}
     var btn=document.getElementById('btn-acesso'); btn.classList.add('loading'); btn.textContent='Aguarde...';
     LEAD_DIAG={nome:nome,email:email,tel:tel};
     fetch('https://joycehas.app.n8n.cloud/webhook/diagnostico-leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome:nome,email:email,fone:tel,ts:Date.now()})}).catch(function(){});

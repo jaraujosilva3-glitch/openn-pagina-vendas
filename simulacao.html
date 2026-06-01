@@ -1301,7 +1301,9 @@ function mascaraTel(el) {
 
 function telValido(tel) {
     const digits = tel.replace(/\D/g, '');
-    return digits.length === 10 || digits.length === 11;
+    if (digits.length !== 10 && digits.length !== 11) return false;
+    if (/^(\d)\1+$/.test(digits)) return false;
+    return true;
 }
 
 function marcarErro(id, msg) {
