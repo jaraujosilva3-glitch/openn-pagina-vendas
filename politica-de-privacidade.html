@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Política de Privacidade — Openn Business Solutions</title>
+    <meta name="description" content="Saiba como a Openn coleta, usa e protege seus dados pessoais, em conformidade com a LGPD.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold:        rgb(213, 171, 57);
+            --gold-light:  rgba(213, 171, 57, 0.10);
+            --gold-border: rgba(213, 171, 57, 0.28);
+            --petrol:      rgb(1, 91, 127);
+            --gray:        rgb(64, 64, 64);
+            --white:       #ffffff;
+            --warm:        #fafaf8;
+            --dark:        #06151d;
+            --radius:      18px;
+            --radius-sm:   10px;
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            color: var(--gray);
+            background: var(--white);
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* HEADER */
+        .pp-header {
+            background: var(--dark);
+            padding: 1.5rem 0;
+            border-bottom: 1px solid rgba(213,171,57,0.18);
+        }
+        .pp-header-inner {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+        .pp-header img { height: 40px; width: auto; filter: brightness(0) invert(1); opacity: 0.9; }
+        .pp-header a {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-decoration: none;
+            letter-spacing: 0.08em;
+        }
+        .pp-header a:hover { opacity: 0.8; }
+
+        /* HERO */
+        .pp-hero {
+            background: var(--dark);
+            padding: 3rem 0 3.5rem;
+            text-align: center;
+        }
+        .pp-hero .label {
+            display: inline-block;
+            background: var(--gold-light);
+            color: var(--gold);
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            padding: 0.35rem 1rem;
+            border: 1px solid var(--gold-border);
+            border-radius: 999px;
+            margin-bottom: 1rem;
+        }
+        .pp-hero h1 {
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            line-height: 1.15;
+            margin-bottom: 0.75rem;
+        }
+        .pp-hero h1 em { color: var(--gold); font-style: normal; }
+        .pp-hero p {
+            font-size: 0.88rem;
+            color: rgba(255,255,255,0.6);
+            font-weight: 300;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        /* CONTENT */
+        .pp-body {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 3.5rem 2rem 5rem;
+        }
+        .pp-updated {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border-left: 3px solid var(--gold);
+            padding-left: 0.75rem;
+            margin-bottom: 3rem;
+        }
+
+        .pp-section { margin-bottom: 3rem; }
+        .pp-section h2 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--petrol);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--gold-border);
+        }
+        .pp-section p {
+            font-size: 0.9rem;
+            color: var(--gray);
+            line-height: 1.85;
+            margin-bottom: 0.85rem;
+        }
+        .pp-section p:last-child { margin-bottom: 0; }
+        .pp-section ul {
+            list-style: none;
+            margin: 0.75rem 0;
+        }
+        .pp-section ul li {
+            font-size: 0.9rem;
+            color: var(--gray);
+            line-height: 1.75;
+            padding: 0.4rem 0;
+            border-bottom: 1px solid rgba(64,64,64,0.07);
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+        }
+        .pp-section ul li:last-child { border-bottom: none; }
+        .pp-section ul li::before {
+            content: "✦";
+            color: var(--gold);
+            font-size: 0.65rem;
+            flex-shrink: 0;
+            margin-top: 0.3rem;
+        }
+        .pp-highlight {
+            background: rgba(1,91,127,0.05);
+            border-left: 4px solid var(--gold);
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            padding: 1.25rem 1.5rem;
+            margin: 1.25rem 0;
+        }
+        .pp-highlight p {
+            color: var(--petrol);
+            font-weight: 400;
+            font-size: 0.88rem;
+            margin: 0;
+        }
+        .pp-contact-box {
+            background: var(--dark);
+            border: 1px solid rgba(213,171,57,0.22);
+            border-radius: var(--radius);
+            padding: 2rem 2.25rem;
+            margin-top: 3rem;
+            text-align: center;
+        }
+        .pp-contact-box .label {
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--gold);
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+        .pp-contact-box h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .pp-contact-box p {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.65);
+            margin-bottom: 1.25rem;
+        }
+        .pp-contact-box a.btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--gold);
+            color: var(--dark);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            text-decoration: none;
+            padding: 0.9rem 2rem;
+            border-radius: 999px;
+            transition: all 0.2s;
+        }
+        .pp-contact-box a.btn:hover { background: rgb(228,183,55); transform: translateY(-2px); }
+
+        /* FOOTER */
+        footer {
+            background: var(--petrol);
+            padding: 3rem 0;
+            text-align: center;
+        }
+        footer img { height: 44px; width: auto; filter: brightness(0) invert(1); opacity: 0.9; margin-bottom: 1rem; }
+        footer p { color: rgba(255,255,255,0.6); font-size: 0.75rem; }
+        footer a { color: rgba(255,255,255,0.72); text-decoration: none; }
+        footer a:hover { color: var(--gold); }
+        .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 2rem; margin: 1.25rem 0; }
+
+        @media (max-width: 600px) {
+            .pp-body { padding: 2.5rem 1.25rem 4rem; }
+            .pp-hero { padding: 2.5rem 1.25rem; }
+            .pp-contact-box { padding: 1.5rem 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="pp-header">
+    <div class="pp-header-inner">
+        <a href="index.html">
+            <img src="images/openn-logo.png" alt="Openn">
+        </a>
+        <a href="index.html">← Voltar ao site</a>
+    </div>
+</header>
+
+<!-- HERO -->
+<div class="pp-hero">
+    <div class="label">Legal &amp; Privacidade</div>
+    <h1>Política de <em>Privacidade</em></h1>
+    <p>Saiba como cuidamos dos seus dados com responsabilidade e transparência.</p>
+</div>
+
+<!-- CONTENT -->
+<div class="pp-body">
+
+    <span class="pp-updated">Última atualização: junho de 2026</span>
+
+    <div class="pp-section">
+        <h2>1. Quem somos</h2>
+        <p>A <strong>Openn Business Solutions</strong> é uma empresa de consultoria financeira e contábil especializada em psicólogos, com sede em Goiânia - GO. Esta Política de Privacidade descreve como coletamos, usamos, armazenamos e protegemos os dados pessoais dos visitantes do nosso site e dos nossos clientes.</p>
+        <p>Estamos comprometidos com a conformidade com a <strong>Lei Geral de Proteção de Dados (LGPD) — Lei nº 13.709/2018</strong>.</p>
+    </div>
+
+    <div class="pp-section">
+        <h2>2. Dados que coletamos</h2>
+        <p>Podemos coletar os seguintes dados pessoais ao longo da nossa relação com você:</p>
+        <ul>
+            <li>Nome completo e dados de contato (e-mail, telefone, WhatsApp)</li>
+            <li>CPF ou CNPJ, para fins de prestação do serviço contábil</li>
+            <li>Dados financeiros e fiscais necessários para execução dos serviços contratados</li>
+            <li>Dados de navegação no site (cookies, endereço IP, páginas visitadas)</li>
+            <li>Mensagens enviadas via formulários de contato ou WhatsApp</li>
+        </ul>
+    </div>
+
+    <div class="pp-section">
+        <h2>3. Como usamos seus dados</h2>
+        <p>Utilizamos seus dados pessoais exclusivamente para:</p>
+        <ul>
+            <li>Prestar os serviços contábeis e financeiros contratados</li>
+            <li>Entrar em contato para responder dúvidas ou apresentar propostas</li>
+            <li>Enviar comunicações relevantes sobre mudanças fiscais e tributárias que afetam você</li>
+            <li>Cumprir obrigações legais junto à Receita Federal, eSocial e demais órgãos</li>
+            <li>Melhorar a experiência no nosso site</li>
+        </ul>
+        <div class="pp-highlight">
+            <p>Nunca vendemos, alugamos ou compartilhamos seus dados com terceiros para fins de marketing sem o seu consentimento expresso.</p>
+        </div>
+    </div>
+
+    <div class="pp-section">
+        <h2>4. Base legal para o tratamento</h2>
+        <p>O tratamento dos seus dados pessoais é realizado com base nas seguintes hipóteses previstas pela LGPD:</p>
+        <ul>
+            <li><strong>Execução de contrato</strong> — para prestar os serviços que você contratou</li>
+            <li><strong>Cumprimento de obrigação legal</strong> — para atender exigências de órgãos fiscais e regulatórios</li>
+            <li><strong>Legítimo interesse</strong> — para envio de informações relevantes ao seu negócio</li>
+            <li><strong>Consentimento</strong> — quando solicitado de forma específica e destacada</li>
+        </ul>
+    </div>
+
+    <div class="pp-section">
+        <h2>5. Compartilhamento de dados</h2>
+        <p>Seus dados podem ser compartilhados com:</p>
+        <ul>
+            <li>Órgãos governamentais (Receita Federal, Prefeituras, eSocial) quando exigido por lei</li>
+            <li>Ferramentas de tecnologia utilizadas na prestação do serviço (softwares contábeis, armazenamento em nuvem), sempre sob contrato de confidencialidade</li>
+        </ul>
+        <p>Todos os parceiros e fornecedores com quem compartilhamos dados estão sujeitos a obrigações de confidencialidade compatíveis com esta Política.</p>
+    </div>
+
+    <div class="pp-section">
+        <h2>6. Armazenamento e segurança</h2>
+        <p>Seus dados são armazenados em ambientes seguros, com acesso restrito a profissionais autorizados. Adotamos medidas técnicas e organizacionais adequadas para proteger suas informações contra acesso não autorizado, perda ou divulgação indevida.</p>
+        <p>Os dados são mantidos pelo tempo necessário para a prestação dos serviços e cumprimento das obrigações legais, conforme os prazos previstos pela legislação fiscal e trabalhista brasileira.</p>
+    </div>
+
+    <div class="pp-section">
+        <h2>7. Cookies</h2>
+        <p>Nosso site utiliza cookies para melhorar a experiência de navegação. Os cookies nos ajudam a entender como os visitantes interagem com o site, permitindo que aprimoremos nosso conteúdo.</p>
+        <p>Você pode configurar seu navegador para recusar cookies, mas isso pode afetar a funcionalidade de algumas partes do site.</p>
+    </div>
+
+    <div class="pp-section">
+        <h2>8. Seus direitos como titular dos dados</h2>
+        <p>Nos termos da LGPD, você tem direito a:</p>
+        <ul>
+            <li>Confirmar se tratamos seus dados pessoais</li>
+            <li>Acessar os dados que temos sobre você</li>
+            <li>Corrigir dados incompletos, inexatos ou desatualizados</li>
+            <li>Solicitar a anonimização, bloqueio ou eliminação de dados desnecessários</li>
+            <li>Revogar o consentimento dado a qualquer momento</li>
+            <li>Solicitar a portabilidade dos seus dados para outro fornecedor de serviço</li>
+        </ul>
+        <p>Para exercer qualquer desses direitos, entre em contato conosco pelos canais indicados abaixo.</p>
+    </div>
+
+    <div class="pp-section">
+        <h2>9. Alterações nesta Política</h2>
+        <p>Podemos atualizar esta Política de Privacidade periodicamente. Quando isso acontecer, publicaremos a nova versão aqui com a data de atualização. Recomendamos que você consulte esta página regularmente.</p>
+    </div>
+
+    <!-- CONTACT BOX -->
+    <div class="pp-contact-box">
+        <span class="label">Duvidas ou solicitacoes</span>
+        <h3>Fale com a Openn</h3>
+        <p>Se tiver qualquer duvida sobre esta Política ou quiser exercer seus direitos, entre em contato conosco pelo WhatsApp.</p>
+        <a href="https://wa.me/5562996550808?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20a%20Pol%C3%ADtica%20de%20Privacidade" target="_blank" class="btn">
+            Falar pelo WhatsApp
+        </a>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <div>
+        <img src="images/openn-logo.png" alt="Openn">
+        <p>Consultoria Tributária e Financeira para Psicólogos</p>
+        <p style="margin-top: 0.3rem;">Goiânia · GO · Brasil · Desde 2020</p>
+        <div class="footer-links">
+            <a href="index.html">Início</a>
+            <a href="https://instagram.com/openn.psi" target="_blank">@openn.psi</a>
+            <a href="https://wa.me/5562996550808" target="_blank">WhatsApp</a>
+        </div>
+        <p style="font-size: 0.68rem; margin-top: 1.5rem; opacity: 0.35;">© 2026 Openn · Todos os direitos reservados</p>
+    </div>
+</footer>
+
+</body>
+</html>

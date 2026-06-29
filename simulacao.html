@@ -1015,7 +1015,7 @@
                         <span class="input-prefix">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.18 2.18 2 2 0 012.18 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l1.45-1.45a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 13.92v3z"/></svg>
                         </span>
-                        <input type="tel" id="lead-telefone" placeholder="(00) 00000-0000" autocomplete="tel" maxlength="15" oninput="mascaraTel(this)">
+                        <input type="tel" id="lead-telefone" placeholder="+55 (00) 00000-0000" autocomplete="tel" maxlength="19" oninput="mascaraTel(this)">
                     </div>
                 </div>
 
@@ -1290,18 +1290,27 @@ let leadCapturado = { nome: '', email: '', telefone: '' };
 let simulacaoEnviada = false;
 
 function mascaraTel(el) {
-    let v = el.value.replace(/\D/g, '').slice(0, 11);
-    if (v.length <= 10) {
-        v = v.replace(/^(\d{2})(\d{4})(\d{0,4})/, '($1) $2-$3');
+    let v = el.value.replace(/\D/g, '').slice(0, 13);
+    if (v.length === 0) { el.value = ''; return; }
+    let r = '+' + v.slice(0, 2);
+    if (v.length <= 2) { el.value = r; return; }
+    r += ' (' + v.slice(2, 4);
+    if (v.length <= 4) { el.value = r; return; }
+    r += ') ';
+    const num = v.slice(4);
+    if (num.length <= 4) {
+        r += num;
+    } else if (num.length <= 8) {
+        r += num.slice(0, 4) + '-' + num.slice(4);
     } else {
-        v = v.replace(/^(\d{2})(\d{5})(\d{0,4})/, '($1) $2-$3');
+        r += num.slice(0, 5) + '-' + num.slice(5);
     }
-    el.value = v;
+    el.value = r;
 }
 
 function telValido(tel) {
     const digits = tel.replace(/\D/g, '');
-    if (digits.length !== 10 && digits.length !== 11) return false;
+    if (digits.length !== 12 && digits.length !== 13) return false;
     if (/^(\d)\1+$/.test(digits)) return false;
     return true;
 }
@@ -1348,7 +1357,7 @@ function enviarLead() {
         return;
     }
     if (!telefone || !telValido(telefone)) {
-        marcarErro('lead-telefone', 'Informe um WhatsApp válido com DDD. Ex: (62) 99999-9999');
+        marcarErro('lead-telefone', 'Informe seu WhatsApp com DDI e DDD. Ex: +55 (62) 99999-9999');
         return;
     }
 
