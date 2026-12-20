@@ -856,6 +856,7 @@
             padding: 5rem 0;
         }
         #processo h2 { color: var(--white); }
+        #processo .proc-sub { color: rgba(255,255,255,0.82); font-size: 1rem; margin-top: 0.75rem; }
         #processo .section-label { background: rgba(213,171,57,0.1); color: var(--gold); border-color: rgba(213,171,57,0.22); }
         .processo-grid {
             display: grid;
@@ -1056,6 +1057,55 @@
             border-top: 1px solid rgba(213,171,57,0.15);
         }
         .pilares-frase strong { color: var(--white); font-style: normal; }
+
+        /* ── Por que a Openn: três cards ── */
+        .pq { margin: 3rem 0 2.5rem; }
+        .pq-hd { text-align: center; margin-bottom: 1.8rem; }
+        #autoridade .pq-tt { font-size: clamp(1.35rem, 3vw, 1.75rem); font-weight: 800; line-height: 1.15; color: var(--white); letter-spacing: 0; text-transform: none; }
+        .pq-tt span { color: var(--gold); }
+        .pq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; text-align: left; }
+        .pq-c { position: relative; border-radius: 18px; padding: 1.4rem 1.2rem 0; display: flex; flex-direction: column; overflow: hidden; min-height: 470px; background: #0c2230; border: 1px solid rgba(255,255,255,0.07); }
+        .pq-c.f { background: #014a69; border-color: var(--gold); }
+        .pq-ic { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; background: rgba(213,171,57,0.12); color: var(--gold); border: 1px solid rgba(213,171,57,0.4); }
+        .pq-c.f .pq-ic { background: var(--gold); color: var(--dark); border-color: var(--gold); }
+        .pq-ic svg { width: 26px; height: 26px; }
+        #autoridade .pq-n { font-size: 1.05rem; font-weight: 800; line-height: 1.25; color: var(--white); margin-bottom: 0.5rem; }
+        #autoridade .pq-d { font-size: 0.8rem; line-height: 1.6; font-weight: 300; color: rgba(255,255,255,0.8); margin-bottom: 1.1rem; }
+        .pq-st { position: relative; margin-top: auto; height: 200px; }
+        .pq-ph { position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%); width: 160px; height: 196px; background: #0a1a22; border: 5px solid #1f3a48; border-bottom: 0; border-radius: 24px 24px 0 0; padding: 17px 9px 0; display: flex; flex-direction: column; gap: 7px; }
+        .pq-nt { position: absolute; top: 5px; left: 50%; transform: translateX(-50%); width: 46px; height: 6px; border-radius: 9px; background: #1f3a48; }
+        .pq-wh { display: flex; align-items: center; gap: 6px; font-size: 0.7rem; font-weight: 700; color: var(--white); padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+        .pq-av { width: 20px; height: 20px; border-radius: 50%; background: var(--gold); color: var(--dark); font-size: 0.65rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+        .pq-b { font-size: 0.7rem; line-height: 1.35; padding: 6px 8px; border-radius: 10px; max-width: 90%; }
+        .pq-bi { background: #1c3340; color: var(--white); align-self: flex-start; border-top-left-radius: 3px; }
+        .pq-bo { background: var(--gold); color: var(--dark); align-self: flex-end; border-top-right-radius: 3px; font-weight: 700; }
+        .pq-fl { position: absolute; background: var(--white); color: var(--dark); border-radius: 12px; padding: 8px 10px; font-size: 0.68rem; line-height: 1.3; display: flex; align-items: center; gap: 7px; }
+        .pq-fl svg { width: 18px; height: 18px; color: var(--petrol); flex-shrink: 0; }
+        .pq-fl b { display: block; font-weight: 800; }
+        .pq-dk { position: absolute; left: 8px; right: 8px; bottom: -12px; height: 176px; background: #f4f1e8; border: 5px solid #1f3a48; border-bottom: 0; border-radius: 14px 14px 0 0; padding: 10px 10px 0; color: var(--dark); }
+        .pq-dh { display: flex; justify-content: space-between; align-items: center; font-size: 0.7rem; font-weight: 800; margin-bottom: 8px; }
+        .pq-dh span { color: var(--petrol); font-weight: 700; }
+        .pq-cal { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 8px; }
+        .pq-cal i { height: 16px; border-radius: 4px; background: #e2ddcf; }
+        .pq-cal .o { background: var(--petrol); } .pq-cal .g { background: var(--gold); }
+        .pq-ln { display: flex; justify-content: space-between; font-size: 0.7rem; padding: 5px 0; border-top: 1px solid #e2ddcf; }
+        .pq-ln em { font-style: normal; font-weight: 700; color: #0f6e56; }
+        .pq-ec { position: absolute; left: -1.2rem; right: -1.2rem; top: 0; bottom: 0; background: #0a1c27; border-top: 1px solid rgba(213,171,57,0.15); }
+        .pq-ec > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+        .pq-rg { position: absolute; left: 50%; top: 50%; border-radius: 50%; transform: translate(-50%, -50%); }
+        .pq-r1 { width: 176px; height: 176px; border: 1px dashed rgba(213,171,57,0.3); }
+        .pq-r2 { width: 116px; height: 116px; border: 1px solid rgba(213,171,57,0.16); background: rgba(213,171,57,0.05); }
+        .pq-hub { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 82px; height: 82px; border-radius: 50%; background: var(--dark); border: 2px solid var(--gold); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .pq-hub img { width: 70px; height: auto; filter: brightness(0) invert(1); }
+        .pq-nd { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 5px; }
+        .pq-nd b { width: 40px; height: 40px; border-radius: 12px; background: var(--white); color: var(--petrol); display: flex; align-items: center; justify-content: center; }
+        .pq-nd b svg { width: 20px; height: 20px; }
+        .pq-nd span { font-size: 0.66rem; font-weight: 700; color: var(--white); background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+        .pq-dt { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); transform: translate(-50%, -50%); }
+        .pq-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 1.8rem; }
+        .pq-cta a { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; border-radius: 999px; padding: 0.9rem 1.6rem; text-decoration: none; }
+        .pq-cta .g { background: var(--gold); color: var(--dark); }
+        .pq-cta .l { border: 1px solid var(--gold); color: var(--gold); }
 
         /* ─────────────────────────────────────
            SECTION 6 — TRANSFORMAÇÃO
@@ -1266,6 +1316,9 @@
             align-items: start;
         }
         @media (max-width: 960px) { .planos-grid { grid-template-columns: 1fr; } }
+        .planos-grid { align-items: stretch; }
+        .plano-items li { padding: 0.38rem 0; font-size: 0.8rem; line-height: 1.45; }
+        .plano-items li.dest { color: var(--gold); font-weight: 700; }
         .plano {
             background: linear-gradient(145deg, #0d1e2a 0%, #0a1820 100%);
             border: 1px solid rgba(255,255,255,0.08);
@@ -1295,7 +1348,7 @@
             font-family: 'Montserrat', sans-serif;
             font-weight: 600;
             font-size: 0.78rem;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.04em;
             text-transform: uppercase;
             text-decoration: none;
             padding: 0.85rem 1.75rem;
@@ -1305,7 +1358,8 @@
             transition: all 0.22s ease;
             width: 100%;
         }
-        .btn-plano-ghost:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-1px); }
+        .btn-plano-ghost, .btn-plano-gold { background: var(--gold); color: var(--dark); border: 1px solid var(--gold); font-weight: 700; line-height: 1.3; text-align: center; padding: 0.75rem 1.5rem; }
+        .btn-plano-ghost:hover { background: rgb(228,183,55); border-color: rgb(228,183,55); color: var(--dark); transform: translateY(-1px); box-shadow: 0 6px 24px rgba(213,171,57,0.3); }
         .btn-plano-gold {
             display: inline-flex;
             align-items: center;
@@ -1315,7 +1369,7 @@
             font-family: 'Montserrat', sans-serif;
             font-weight: 700;
             font-size: 0.78rem;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.04em;
             text-transform: uppercase;
             text-decoration: none;
             padding: 0.85rem 1.75rem;
@@ -1341,7 +1395,7 @@
             border-radius: var(--radius-pill);
         }
         .plano-nome { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.3rem; }
-        .plano-titulo { font-size: 1.3rem; font-weight: 700; color: var(--white); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 0.5rem; }
+        .plano-titulo { font-size: 1.3rem; font-weight: 700; color: var(--white); letter-spacing: 0.02em; text-transform: uppercase; line-height: 1.25; margin-bottom: 0.5rem; }
         .plano-desc { font-size: 0.82rem; color: rgba(255,255,255,0.65); font-weight: 300; margin-bottom: 0.75rem; line-height: 1.5; }
         .plano-preco {
             padding: 1.25rem 0;
@@ -1627,6 +1681,19 @@
             margin: 1.75rem 0 2rem;
             flex-wrap: wrap;
         }
+        .perfil-btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.75rem; margin: 1.75rem 0 0; }
+        .perfil-btn {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            min-width: 260px; min-height: 44px; padding: 0.85rem 1.75rem;
+            background: transparent; color: rgba(255,255,255,0.85);
+            border: 1px solid rgba(255,255,255,0.22); border-radius: var(--radius-pill);
+            font-family: 'Montserrat', sans-serif; cursor: pointer; transition: all 0.22s ease; text-align: center;
+        }
+        .perfil-btn strong { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+        .perfil-btn span { font-size: 0.72rem; font-weight: 300; margin-top: 0.15rem; opacity: 0.8; }
+        .perfil-btn:hover { border-color: var(--gold); color: var(--gold); }
+        .perfil-btn[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--dark); }
+        @media (max-width: 600px) { .perfil-btns { flex-direction: column; align-items: stretch; } .perfil-btn { min-width: 0; } }
         .ob-step {
             display: flex;
             align-items: flex-start;
@@ -2020,6 +2087,7 @@
             .faq-btn { font-size: 0.8rem; padding: 1rem 0.9rem; }
         }
     </style>
+    
     <!-- Meta Pixel Code -->
     <script>
     !function(f,b,e,v,n,t,s)
@@ -2080,11 +2148,11 @@
             <!-- COLUNA ESQUERDA -->
             <div class="hero-left-col">
                 <h1>
-                    <em>Contabilidade e Consultoria Financeira</em><br>exclusivamente para psicólogos.
+                    <em>Consultório de Psicologia e Psicanálise</em><br>tranquilo e organizado.
                 </h1>
 
                 <p class="hero-sub">
-                    Você cuida dos seus pacientes, a gente cuida da burocracia.
+                    Organização financeira e contábil e com equipe especializada na sua prática.
                 </p>
 
                 <a href="https://wa.me/5562996550808?text=Ol%C3%A1%2C%20quero%20falar%20com%20um%20especialista%20da%20Openn"
@@ -2147,6 +2215,7 @@
     <div class="container">
         <div class="section-label tc" style="display:block;width:fit-content;margin:0 auto 1rem;">Como funciona</div>
         <h2 class="tc">Menos burocracia. Mais tempo para seus pacientes.</h2>
+        <p class="tc proc-sub">Tenha plataforma online e abertura de CNPJ Grátis, 100% preparada(o) para a reforma tributária.</p>
         <div class="gold-line"></div>
 
         <div class="processo-grid">
@@ -2180,7 +2249,7 @@
                     <div class="proc-notif" style="border-left-color:var(--petrol)">
                         <div class="proc-notif-icon" style="background:rgba(1,91,127,0.18);color:var(--petrol)">✓</div>
                         <div>
-                            <span class="proc-notif-label">Imposto gerado</span>
+                            <span class="proc-notif-label">Apuração e Emissão de Guias</span>
                             <span class="proc-notif-sub">Competência 05/2026 · Vencimento: 30/05</span>
                         </div>
                     </div>
@@ -2213,7 +2282,7 @@
                 <div class="proc-step">
                     <div class="proc-num">4</div>
                     <div class="proc-step-text">
-                        <strong>Pagamentos e recebimentos conciliados automaticamente</strong>
+                        <strong>Pagamentos e recebimentos são conciliados automaticamente</strong>
                         <span>Sua conta integrada 100% ao nosso sistema.</span>
                     </div>
                 </div>
@@ -2250,9 +2319,11 @@
             <!-- COLUNA ESQUERDA -->
             <div>
                 <ul class="amp-list mt2">
-                    <li><span class="arr">→</span> Paciente pede nota? Já enviamos para o e-mail dele.</li>
-                    <li><span class="arr">→</span> Época do IR? Tudo organizado antes do prazo, sem imposto a mais.</li>
-                    <li><span class="arr">→</span> Recibo de última hora? Já está resolvido.</li>
+                    <li><span class="arr">→</span> Você tem um plano tributário particular que minimiza o seu pagamento de impostos.</li>
+                    <li><span class="arr">→</span> Você controla seus atendimentos, cadastros e prontuários em um só lugar.</li>
+                    <li><span class="arr">→</span> Cuidamos das finanças do seu consultório, conciliando receitas e despesas.</li>
+                    <li><span class="arr">→</span> Emitimos suas Notas Fiscais e enviamos para seus pacientes.</li>
+                    
                 </ul>
                 <p class="trial-close">E o melhor: você pode ainda <em style="color:var(--gold);font-weight:700;">pagar menos imposto do que paga hoje.</em></p>
             </div>
@@ -2266,11 +2337,11 @@
                 </div>
                 <div class="calc-row">
                     <span class="cl">Consultório que fatura R$ 8.000/mês pode pagar</span>
-                    <span class="cv">até R$ 750 a mais/mês</span>
+                    <span class="cv">até R$ 900 a mais/mês</span>
                 </div>
                 <div class="calc-row">
                     <span class="cl">Em 12 meses, isso representa</span>
-                    <span class="cv">até R$ 9.000</span>
+                    <span class="cv">até R$ 10.800</span>
                 </div>
             </div>
         </div>
@@ -2288,24 +2359,66 @@
         <div class="autoridade-card">
             <div class="section-label tc" style="display: block; width: fit-content; margin: 0 auto 2rem;">Por que a Openn</div>
 
-            <h2 class="tc">A Openn não é uma consultoria que<br>"também atende psicólogos".</h2>
+            <h2 class="tc">A Openn não é uma empresa contábil que<br>"também atende psicólogos".</h2>
             <div class="gold-line"></div>
-            <p class="tc mt2">Uma equipe de especialistas dedicada exclusivamente a psicólogos — <strong style="color:var(--gold);font-weight:800;">e só a psicólogos.</strong></p>
-
-            <div class="numeros-grid">
-                <div class="num-card">
-                    <span class="big"><span>15</span></span>
-                    <p class="desc">Anos de<br>experiência</p>
+            <div class="pq">
+                <div class="pq-grid">
+                    <div class="pq-c f">
+                        <div class="pq-ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572" /><path d="M12 6l-3.293 3.293a1 1 0 0 0 0 1.414l.543 .543c.69 .69 1.81 .69 2.5 0l1 -1a3.182 3.182 0 0 1 4.5 0l2.25 2.25" /><path d="M12.5 15.5l2 2" /><path d="M15 13l2 2" /></svg></div>
+                        <p class="pq-n">Atendimento humanizado exclusivo</p>
+                        <p class="pq-d">Equipe dedicada de especialistas financeiros e contábeis, que acompanha as suas finanças e as do seu consultório com a comodidade do atendimento online, por WhatsApp ou videochamada.</p>
+                        <div class="pq-st" aria-hidden="true">
+                            <div class="pq-ph"><div class="pq-nt"></div>
+                                <div class="pq-wh"><span class="pq-av">O</span>Openn Psi</div>
+                                <div class="pq-b pq-bo">Como ficou meu mês?</div>
+                                <div class="pq-b pq-bi">Tudo em dia! Notas emitidas e guia enviada.</div>
+                            </div>
+                            <div class="pq-fl" style="right:-4px;top:4px"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M15 10l4.553 -2.276a1 1 0 0 1 1.447 .894v6.764a1 1 0 0 1 -1.447 .894l-4.553 -2.276v-4z" /><path d="M3 6m0 2a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2z" /></svg><span><b>Videochamada</b>qui, 15h</span></div>
+                        </div>
+                    </div>
+                    <div class="pq-c">
+                        <div class="pq-ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M11.5 21h-5.5a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" /><path d="M16 3v4" /><path d="M8 3v4" /><path d="M4 11h16" /><path d="M18 22l3.35 -3.284a2.143 2.143 0 0 0 .005 -3.071a2.242 2.242 0 0 0 -3.129 -.006l-.224 .22l-.223 -.22a2.242 2.242 0 0 0 -3.128 -.006a2.143 2.143 0 0 0 -.006 3.071l3.355 3.296z" /></svg></div>
+                        <p class="pq-n">Sistema +Clin</p>
+                        <p class="pq-d">Sua agenda, cadastros, prontuários, recebimentos, notas fiscais e guias em um só lugar, no celular, tablet ou computador. O +Clin foi feito por psicólogos para psicólogos.</p>
+                        <div class="pq-st" aria-hidden="true">
+                            <div class="pq-dk">
+                                <div class="pq-dh">+Clin <span>Semana</span></div>
+                                <div class="pq-cal"><i class="o"></i><i></i><i class="o"></i><i class="g"></i><i class="o"></i><i class="o"></i><i class="g"></i><i></i><i class="o"></i><i class="o"></i></div>
+                                <div class="pq-ln"><span>Recebimentos</span><em>R$ 4.200</em></div>
+                                <div class="pq-ln"><span>Notas emitidas</span><em>12</em></div>
+                            </div>
+                            <div class="pq-fl" style="left:-2px;top:0"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M14 3v4a1 1 0 0 0 1 1h4" /><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" /><path d="M9 15l2 2l4 -4" /></svg><span><b>NF emitida</b>enviada ao paciente</span></div>
+                        </div>
+                    </div>
+                    <div class="pq-c">
+                        <div class="pq-ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M10 19a2 2 0 1 0 -4 0a2 2 0 0 0 4 0z" /><path d="M18 5a2 2 0 1 0 -4 0a2 2 0 0 0 4 0z" /><path d="M10 5a2 2 0 1 0 -4 0a2 2 0 0 0 4 0z" /><path d="M6 12a2 2 0 1 0 -4 0a2 2 0 0 0 4 0z" /><path d="M18 19a2 2 0 1 0 -4 0a2 2 0 0 0 4 0z" /><path d="M14 12a2 2 0 1 0 -4 0a2 2 0 0 0 4 0z" /><path d="M22 12a2 2 0 1 0 -4 0a2 2 0 0 0 4 0z" /><path d="M6 12h4" /><path d="M14 12h4" /><path d="M15 7l-2 3" /><path d="M9 7l2 3" /><path d="M11 14l-2 3" /><path d="M13 14l2 3" /></svg></div>
+                        <p class="pq-n">Ecossistema completo</p>
+                        <p class="pq-d">Aqui na Openn cuidamos de todos os aspectos financeiros mais importantes: a regularização da renda do consultório, a abertura e a contabilidade do seu CNPJ e a assessoria de seguros e investimentos, para você ter a paz e a tranquilidade financeira que busca.</p>
+                        <div class="pq-st">
+                            <div class="pq-ec">
+                                <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="rgba(213,171,57,.55)" stroke-width="1.2"><path d="M50 50 Q30 50 20 24" vector-effect="non-scaling-stroke"/><path d="M50 50 Q70 50 80 24" vector-effect="non-scaling-stroke"/><path d="M50 50 Q30 50 20 74" vector-effect="non-scaling-stroke"/><path d="M50 50 Q70 50 80 74" vector-effect="non-scaling-stroke"/></g></svg>
+                                <div class="pq-rg pq-r1"></div><div class="pq-rg pq-r2"></div>
+                                <div class="pq-dt" style="left:50%;top:5%"></div><div class="pq-dt" style="left:50%;top:95%"></div>
+                                <div class="pq-hub"><img src="images/openn-logo.png" alt="Openn"></div>
+                                <div class="pq-nd" style="left:20%;top:26%"><b><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2" /><path d="M14 8h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5m2 0v1.5m0 -9v1.5" /></svg></b><span>Renda</span></div>
+                                <div class="pq-nd" style="left:80%;top:26%"><b><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M3 21l18 0" /><path d="M3 10l18 0" /><path d="M5 6l7 -3l7 3" /><path d="M4 10l0 11" /><path d="M20 10l0 11" /><path d="M8 14l0 3" /><path d="M12 14l0 3" /><path d="M16 14l0 3" /></svg></b><span>CNPJ</span></div>
+                                <div class="pq-nd" style="left:20%;top:76%"><b><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 21a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12.01 12.01 0 0 1 .378 5" /><path d="M18 22l3.35 -3.284a2.143 2.143 0 0 0 .005 -3.071a2.242 2.242 0 0 0 -3.129 -.006l-.224 .22l-.223 -.22a2.242 2.242 0 0 0 -3.128 -.006a2.143 2.143 0 0 0 -.006 3.071l3.355 3.296z" /></svg></b><span>Seguros</span></div>
+                                <div class="pq-nd" style="left:80%;top:76%"><b><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M18 21v-14" /><path d="M9 15l3 -3l3 3" /><path d="M15 10l3 -3l3 3" /><path d="M3 21l18 0" /><path d="M12 21l0 -9" /><path d="M3 6l3 -3l3 3" /><path d="M6 21v-18" /></svg></b><span>Investimentos</span></div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="num-card">
-                    <span class="big"><span>5</span></span>
-                    <p class="desc">Anos exclusivos<br>no nicho</p>
-                </div>
-                <div class="num-card">
-                    <span class="big"><span>500</span>+</span>
-                    <p class="desc">Psicólogos<br>atendidos</p>
+                <div class="pq-cta">
+                    <a class="g" href="https://wa.me/5562996550808?text=Ol%C3%A1!%20Quero%20falar%20com%20um%20especialista%20da%20Openn." target="_blank" rel="noopener">Falar com um especialista</a>
+                    <a class="l" href="https://maisclin.com/trial" target="_blank" rel="noopener">Conhecer o +Clin</a>
                 </div>
             </div>
+
+            <div class="pq-hd">
+                <p class="pq-tt">Seu consultório inteiro,<br><span>cuidado por uma só equipe.</span></p>
+                <div class="gold-line"></div>
+            </div>
+            <p class="tc mt2">Uma equipe de especialistas dedicada exclusivamente a psicólogos — <strong style="color:var(--gold);font-weight:800;">e só a psicólogos.</strong></p>
 
             <div class="pilares-grid">
                 <div class="pilar-card">
@@ -2339,6 +2452,11 @@
             <p class="mt2">PF ou PJ? Isso depende do seu faturamento, da sua rotina e dos seus objetivos. A gente te ajuda a descobrir.</p>
         </div>
 
+        <div class="perfil-btns" role="group" aria-label="Sua situação hoje">
+            <button type="button" class="perfil-btn" aria-pressed="true" data-perfil="pf"><strong>Não tenho CNPJ</strong><span>(Opero via Carnê Leão)</span></button>
+            <button type="button" class="perfil-btn" aria-pressed="false" data-perfil="pj"><strong>Tenho CNPJ</strong><span>(Preciso mais que um serviço contábil)</span></button>
+        </div>
+
         <div class="onboarding-steps">
             <div class="ob-step">
                 <div class="ob-num">1</div>
@@ -2370,73 +2488,89 @@
             <!-- PLANO PF BÁSICO -->
             <div class="plano">
 
-                <div class="plano-titulo">Pessoa Física Básico</div>
+                <div class="plano-titulo">Psicologia como PF via Carnê Leão</div>
                 <p class="plano-desc">Organização fiscal essencial para psicólogas em início de carreira.</p>
 
                 <ul class="plano-items">
-                    <li>Manual Operacional</li>
-                    <li>Controle de Sessões e Atendimentos</li>
+                    <li>Plano de evolução tributária</li>
+                    <li>Sistema +Clin</li>
+                    <li>Gestão de Agenda</li>
                     <li>Cadastro de Pacientes</li>
-                    <li>Controle de Livro Caixa</li>
+                    <li>Gestão de Prontuários</li>
+                    <li>Emissão de Recibos via Receita Saúde</li>
+                    <li>Apuração de Despesas</li>
+                    <li>Produção de Livro Caixa</li>
                     <li>Apuração de Impostos</li>
-                    <li>Emissão Carnê Leão / Receita Saúde</li>
-                    <li>Suporte no Imposto de Renda (IRPF)</li>
+                    <li>Emissão de Guias</li>
+                    <li>Serviço de Imposto de Renda incluso</li>
+                    <li>Livro Depois da Escuta — Boas práticas de gestão financeira para o consultório</li>
                 </ul>
 
                 <a href="https://wa.me/5562996550808?text=Ol%C3%A1%2C%20tenho%20interesse%20no%20Plano%20PF%20B%C3%A1sico%20da%20Openn"
                    target="_blank" class="btn-plano-ghost">
-                    Começar com o PF Básico
+                    Quero crescer e me organizar com apoio especializado
                 </a>
-                <p class="plano-garantia">30 dias de garantia incondicional</p>
-            </div>
-
-            <!-- PLANO PF COMPLETO -->
-            <div class="plano star">
-                <div class="plano-badge">⭐ MAIS ESCOLHIDO</div>
-
-                <div class="plano-titulo">Pessoa Física Plus</div>
-                <p class="plano-desc">Tudo do PF Básico + assessoria financeira pessoal para você crescer com segurança.</p>
-
-                <ul class="plano-items">
-                    <li>Manual Operacional</li>
-                    <li>Controle de Sessões e Atendimentos</li>
-                    <li>Cadastro de Pacientes</li>
-                    <li>Controle de Livro Caixa</li>
-                    <li>Apuração de Impostos</li>
-                    <li>Emissão Carnê Leão / Receita Saúde</li>
-                    <li>Suporte no Imposto de Renda (IRPF)</li>
-                    <li>Consultoria financeira pessoal personalizada</li>
-                </ul>
-
-                <a href="https://wa.me/5562996550808?text=Ol%C3%A1%2C%20tenho%20interesse%20no%20Plano%20PF%20Completo%20da%20Openn"
-                   target="_blank" class="btn-plano-gold">
-                    Quero este plano
-                </a>
-                <p class="plano-garantia">30 dias de garantia incondicional</p>
+                
             </div>
 
             <!-- PLANO PJ -->
-            <div class="plano">
+            <div class="plano star">
+                <div class="plano-badge">⭐ MAIS VENDIDO</div>
 
-                <div class="plano-titulo">Pessoa Jurídica</div>
-                <p class="plano-desc">Para psicólogas com CNPJ ou que precisam abrir. Economize até 50% em impostos.</p>
+                <div class="plano-titulo">Psicologia com CNPJ estruturado</div>
+                <p class="plano-desc">Para psicólogas com CNPJ ou que precisam emitir NFs para empresas e economizar até 50% em impostos.</p>
 
                 <ul class="plano-items">
-                    <li>Abertura de CNPJ</li>
-                    <li>Alvarás de Funcionamento</li>
-                    <li>Emissão de Notas Fiscais Eletrônicas — enviadas direto ao paciente</li>
-                    <li>Assessoria Contábil completa</li>
-                    <li>Conciliação Bancária de Recebimentos e Pagamentos</li>
-                    <li>Relatório Financeiro e Contábil</li>
-                    <li>Gestão Financeira do Consultório</li>
-                    <li>Planejamento Tributário contínuo</li>
+                    <li>Abertura de CNPJ Grátis*</li>
+                    <li>Emissão de Alvarás</li>
+                    <li>Emissão de Nota Fiscal</li>
+                    <li>Conciliação Financeira</li>
+                    <li>Apuração Fiscal</li>
+                    <li>Emissão de Guias de Impostos</li>
+                    <li>Gestão de Pró-Labore e Fator R</li>
+                    <li>Contabilidade Completa</li>
+                    <li>Sistema +Clin</li>
+                    <li>Gestão de Cadastros e Agenda</li>
+                    <li>Apuração de Despesas</li>
+                    <li>Livro Depois da Escuta — Boas práticas de gestão financeira para o consultório</li>
                 </ul>
+                <p class="plano-desc" style="margin-bottom:1.5rem;">Na prática, você tem num só lugar o sistema do consultório, o contador, o financeiro e o planejamento do seu dinheiro, com uma equipe especializada em profissionais de psicologia.</p>
 
                 <a href="https://wa.me/5562996550808?text=Ol%C3%A1%2C%20tenho%20interesse%20no%20Plano%20PJ%20da%20Openn"
-                   target="_blank" class="btn-plano-ghost">
-                    Quero abrir meu CNPJ
+                   target="_blank" class="btn-plano-gold">
+                    Quero meu CNPJ com o melhor suporte
                 </a>
-                <p class="plano-garantia">30 dias de garantia incondicional</p>
+                
+                <p class="plano-garantia" style="margin-top:0.3rem;">*Abertura grátis ao contratar o plano Psicologia com CNPJ estruturado.</p>
+            </div>
+
+            <!-- PLANO PF COMPLETO -->
+            <div class="plano">
+
+                <div class="plano-titulo">Consultoria Financeira Pessoal</div>
+                <p class="plano-desc">Tudo que você precisa para ter paz financeira antes, durante e depois da sua prática.</p>
+
+                <ul class="plano-items">
+                    <li>Consultoria financeira pessoal personalizada</li>
+                    <li>Sessões de Educação Financeira</li>
+                    <li>Orçamento Doméstico Anual</li>
+                    <li>Estruturação de Dívidas</li>
+                    <li>Evolução de Crenças Limitantes</li>
+                    <li>Plano de Aposentadoria</li>
+                    <li>Contratação de Seguro de Vida</li>
+                    <li>Seguro de Diária de Incapacidade Temporária</li>
+                    <li>Gestão de Reserva de Valor</li>
+                    <li>Melhor cartão de crédito com benefícios</li>
+                    <li>Apoio na Construção de Carteira</li>
+                    <li>Imposto de Renda</li>
+                    <li>Livro Depois da Escuta — Boas práticas de gestão financeira para o consultório</li>
+                </ul>
+
+                <a href="https://wa.me/5562996550808?text=Ol%C3%A1%2C%20tenho%20interesse%20no%20Plano%20PF%20Completo%20da%20Openn"
+                   target="_blank" class="btn-plano-ghost">
+                    Quero ter paz e liberdade financeira
+                </a>
+                
             </div>
 
         </div>
@@ -2672,6 +2806,11 @@
         tick(); setInterval(tick, 1000);
     }
 
+
+    // ── PERFIL (PF / PJ) ──
+    document.querySelectorAll('.perfil-btn').forEach(b => b.addEventListener('click', () => {
+        document.querySelectorAll('.perfil-btn').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    }));
 
     // ── COOKIE BANNER ──
     const banner = document.getElementById('cookie');
