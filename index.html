@@ -1106,6 +1106,14 @@
         .pq-cta a { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; border-radius: 999px; padding: 0.9rem 1.6rem; text-decoration: none; }
         .pq-cta .g { background: var(--gold); color: var(--dark); }
         .pq-cta .l { border: 1px solid var(--gold); color: var(--gold); }
+        .pq-dep { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin: 2rem 0 0.5rem; }
+        .pq-dep .pq-dc { flex: 1 1 280px; max-width: 640px; }
+        .pq-dc { margin: 0; background: rgba(255,255,255,0.04); border: 1px solid rgba(213,171,57,0.2); border-radius: 18px; padding: 1.5rem 1.4rem 1.25rem; display: flex; flex-direction: column; gap: 1.1rem; }
+        .pq-dc blockquote { margin: 0; font-size: 0.88rem; font-style: italic; font-weight: 300; line-height: 1.75; color: rgba(255,255,255,0.88); }
+        .pq-dc blockquote::before { content: "\201C"; color: var(--gold); font-size: 2rem; font-style: normal; line-height: 0; vertical-align: -0.7rem; margin-right: 0.25rem; }
+        .pq-dc figcaption { display: flex; align-items: center; gap: 0.75rem; margin-top: auto; padding-top: 1rem; border-top: 1px solid rgba(213,171,57,0.15); font-size: 0.72rem; color: var(--gold); line-height: 1.4; }
+        .pq-dc figcaption b { display: block; font-size: 0.88rem; font-weight: 700; color: var(--white); }
+        .pq-da { width: 38px; height: 38px; border-radius: 50%; background: var(--gold); color: var(--dark); font-weight: 800; font-size: 0.95rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
         /* ─────────────────────────────────────
            SECTION 6 — TRANSFORMAÇÃO
@@ -2361,6 +2369,20 @@
 
             <h2 class="tc">A Openn não é uma empresa contábil que<br>"também atende psicólogos".</h2>
             <div class="gold-line"></div>
+            <div class="pq-dep">
+                <figure class="pq-dc">
+                    <blockquote>Desde que encontrei a Openn fico muito mais tranquila em relação à organização e ao crescimento do meu consultório. Sei que vocês cuidam de todos os detalhes e já me enviam prontinhas as guias para o pagamento dos impostos. O que mais gosto é a disponibilidade da equipe para tirar qualquer dúvida que apareça (mesmo as repetidas, que já tirei algumas vezes) e para atender às minhas solicitações em caso de alguma necessidade.</blockquote>
+                    <figcaption><span class="pq-da">T</span><span><b>Taís Ramos</b>CRP 04/52187 · Belo Horizonte - MG</span></figcaption>
+                </figure>
+                <figure class="pq-dc">
+                    <blockquote>Antes eu passava o fim do mês emitindo nota e sempre tinha alguma para cancelar ou ajustar. Com a Openn, mudei meu CNPJ sem dor de cabeça, e hoje a equipe emite todas as minhas notas e me ajuda a deixar meu consultório 100% organizado. Pago menos imposto e voltei a ter tempo para o que importa.</blockquote>
+                    <figcaption><span class="pq-da">J</span><span><b>Juliana Pacheco</b>CRP 06/43242 · São Paulo - SP</span></figcaption>
+                </figure>
+                <figure class="pq-dc">
+                    <blockquote>Eu já tinha contador, mas sem todo o serviço que a Openn oferece. Hoje tenho contabilidade, gestão financeira e alguém que conversa comigo sobre as decisões do consultório, além de cuidar de notas e questões burocráticas. É bem mais que um serviço contábil.</blockquote>
+                    <figcaption><span class="pq-da">J</span><span><b>Jorge Luis</b>CRP 12/42456 · Balneário Camboriú - SC</span></figcaption>
+                </figure>
+            </div>
             <div class="pq">
                 <div class="pq-grid">
                     <div class="pq-c f">
