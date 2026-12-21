@@ -550,6 +550,12 @@
         .info-box { display:none; font-size:0.66rem; line-height:1.55; color:#262626; background:var(--petrol-light); border-radius:8px; padding:0.6rem 0.75rem; margin-top:0.4rem; }
         .info-box.open { display:block; }
         .info-box a { color: var(--petrol); font-weight:700; }
+        .info-box p { margin: 0 0 0.35rem; font-size: inherit; line-height: inherit; color: inherit; font-weight: 400; }
+        .info-box p:last-child { margin-bottom: 0; }
+        .info-box strong { color: var(--petrol); }
+        .rline + .info-box { margin: 0.1rem 0 0.4rem; }
+        .rline.indent + .info-box { margin-left: 1rem; }
+        .rl .info-btn { margin-left: 0.35rem; vertical-align: 1px; flex-shrink: 0; }
         .tax-opt-head .rv { font-weight:700; color: var(--gray); }
         .tax-opt-head .rv.neg { color: #b03030; }
         .resultado-grid .result-card { display: flex; flex-direction: column; }
@@ -951,6 +957,45 @@
         .wave-2 { height: 38vh; fill: rgba(213,171,57,0.025); animation: wave-drift 20s ease-in-out infinite reverse; }
         .wave-3 { height: 30vh; animation: wave-drift 17s ease-in-out infinite 3s; }
 
+        /* ── FAIXA RESULTADO E LUCRO ── */
+        .lucro-strip { background: var(--white); border-radius: var(--radius); padding: 1rem 1.5rem; box-shadow: var(--shadow-sm); border: 1px solid rgba(1,91,127,0.08); margin-bottom: 1.5rem; }
+        .lucro-strip .lucro-head .rl { font-size: 0.76rem; font-weight: 700; color: var(--petrol); letter-spacing: 0.04em; }
+        #lucro-body[hidden], #lucro-title[hidden] { display: none; }
+        #lucro-body { margin-top: 1rem; }
+        .lucro-seg { display: inline-flex; border: 1px solid rgba(1,91,127,0.2); border-radius: 999px; padding: 3px; margin-bottom: 1rem; background: var(--petrol-light); }
+        .lucro-opt { border: none; background: transparent; font-family: inherit; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; color: var(--petrol); padding: 0.4rem 1.4rem; border-radius: 999px; cursor: pointer; min-height: 32px; }
+        .lucro-opt.on { background: var(--petrol); color: #fff; }
+        .lucro-table { max-width: 640px; margin: 0 auto; }
+        @media (min-width: 721px) { #lucro-body { text-align: center; } #lucro-body .lucro-table { text-align: left; } }
+        .lrow { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.4rem 0; font-size: 0.76rem; border-bottom: 1px solid rgba(1,91,127,0.05); }
+        .lrow .rl { color: #262626; font-weight: 500; flex: 1; min-width: 0; }
+        .lrow .rv { font-weight: 700; color: var(--gray); white-space: nowrap; }
+        .lrow .rv.neg { color: #b03030; }
+        .lsec { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin: 0.9rem 0 0.2rem; }
+        .lin { display: flex; align-items: center; gap: 0.3rem; font-size: 0.72rem; color: #262626; white-space: nowrap; }
+        .lin input, .lname { font-family: inherit; font-size: 0.74rem; padding: 0.25rem 0.45rem; border: 1px solid rgba(1,91,127,0.2); border-radius: 6px; color: #262626; background: #fff; }
+        .lin input { width: 104px; text-align: right; }
+        .lname { flex: 1; min-width: 0; }
+        .lin input:focus, .lname:focus { outline: none; border-color: var(--petrol); box-shadow: 0 0 0 2px rgba(1,91,127,0.12); }
+        .lrem { border: none; background: transparent; color: rgba(64,64,64,0.6); font-size: 1rem; line-height: 1; cursor: pointer; padding: 0 0.2rem; }
+        .lrem:hover { color: #b03030; }
+        .lc-add { border: 1px dashed rgba(1,91,127,0.35); background: transparent; color: var(--petrol); font-family: inherit; font-size: 0.7rem; font-weight: 700; border-radius: 8px; padding: 0.45rem 0.9rem; margin: 0.6rem 0 0.2rem; cursor: pointer; }
+        .lc-add:hover { background: var(--petrol-light); }
+        .lrow.lsub { border-top: 1.5px solid rgba(1,91,127,0.1); border-bottom: none; margin-top: 0.4rem; padding-top: 0.6rem; }
+        .lrow.lsub .rl { font-weight: 700; color: var(--petrol); }
+        .lucro-net { margin-top: 0.7rem; padding: 0.8rem 1rem; background: var(--petrol-light); border-radius: var(--radius-sm); display: flex; justify-content: space-between; align-items: center; }
+        .lucro-net .rn-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--petrol); }
+        .lucro-net .rn-value { font-size: 1.15rem; font-weight: 800; color: var(--petrol); }
+        .lucro-net.neg .rn-value { color: #b03030; }
+        #lc-margem { margin-top: 0.4rem; }
+        @media (max-width: 480px) {
+            .lucro-strip { padding: 0.9rem 1rem; }
+            .lrow { font-size: 0.76rem; }
+            .lin input { width: 96px; font-size: 16px; }
+            .lname { font-size: 16px; }
+            .lucro-net .rn-value { font-size: 1rem; }
+        }
+
         /* ── CELULAR (ajustes de harmonia) ── */
         html { overflow-x: hidden; }
         .iss-fixo input:focus { outline: none; border-color: var(--petrol); box-shadow: 0 0 0 2px rgba(1,91,127,0.12); }
@@ -1235,19 +1280,27 @@
                 <div class="rline"><span class="rl">Faturamento bruto</span><span class="rv" id="pf-fat">—</span></div>
                 <div class="rline"><span class="rl">Despesas dedutíveis</span><span class="rv neg" id="pf-deducoes">—</span></div>
                 <div class="rline"><span class="rl">Base de cálculo IRPF</span><span class="rv" id="pf-base">—</span></div>
-                <div class="rline"><span class="rl">IRPF (tabela progressiva)</span><span class="rv" id="pf-irpf">—</span></div>
+                <div class="rline"><span class="rl">IRPF (Carnê-Leão) <button type="button" class="info-btn" onclick="document.getElementById('irpf-info').classList.toggle('open')" aria-label="O que é o IRPF no Carnê-Leão">i</button></span><span class="rv" id="pf-irpf">—</span></div>
+                <div class="info-box" id="irpf-info">
+                    <p><strong>O que é:</strong> o imposto de renda mensal sobre o que a psicóloga recebe de pacientes pessoa física. É apurado no Carnê-Leão e pago por DARF até o último dia útil do mês seguinte.</p>
+                    <p><strong>Por que ter:</strong> é obrigatório para quem atende como autônoma. Os recibos emitidos no Receita Saúde ficam na base da Receita e são cruzados com a declaração dos pacientes, que deduzem as consultas.</p>
+                    <p><strong>Se não pagar:</strong> multa de 0,33% ao dia (até 20%) mais juros Selic. Em fiscalização, multa de 75% do imposto, além de multa isolada de 50% pelo Carnê-Leão que deixou de ser pago no mês (Lei 9.430/1996, art. 44). Com omissão intencional ou fraude, a multa sobe para 150% e o caso pode virar crime contra a ordem tributária (Lei 8.137/1990), com pena de 2 a 5 anos.</p>
+                </div>
                 <div class="tax-opt">
                     <div class="tax-opt-head">
                         <span class="rl">CBS (4,2%) <button type="button" class="info-btn" onclick="document.getElementById('cbs-info').classList.toggle('open')" aria-label="Referência da CBS">i</button></span>
                         <span class="rv neg" id="pf-cbs">—</span>
                     </div>
                     <div class="info-box" id="cbs-info">
-                        Alíquota de referência da CBS para 2027: 10,5%, fixada pela <a href="https://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=11/12/2026&jornal=515&pagina=4" target="_blank">Resolução do Senado Federal nº 61, de 10 de dezembro de 2026</a>. Em 2027 a cobrança é de 10,4% (ajuste de 0,1 ponto ligado ao IBS). A <a href="https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html" target="_blank">Lei Complementar nº 214, de 16 de janeiro de 2025</a>, que regulamenta a Reforma Tributária, reduz em 60% a alíquota dos serviços de saúde e psicologia: 10,4% × 40% = 4,16% de CBS, mais 0,1% × 40% = 0,04% de IBS, somando 4,2%, antes de eventuais créditos. A CBS é calculada na cabeça, sobre o faturamento bruto, sem abater as despesas dedutíveis do livro-caixa, que só reduzem a base do IRPF.
+                        <p><strong>O que é:</strong> a Contribuição sobre Bens e Serviços, tributo federal criado pela Reforma Tributária, que substitui o PIS e a Cofins a partir de 2027. Incide sobre o valor do serviço prestado.</p>
+                        <p><strong>Por que ter:</strong> quem presta serviço com habitualidade passa a recolher a CBS. A psicologia tem redução de 60% na alíquota.</p>
+                        <p><strong>Se não recolher:</strong> a Receita Federal cobra o valor com multa e juros, como nos demais tributos federais, e o cruzamento com recibos e notas facilita a fiscalização.</p>
+                        <p><strong>Referência:</strong> Alíquota de referência da CBS para 2027: 10,5%, fixada pela <a href="https://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=11/12/2026&jornal=515&pagina=4" target="_blank">Resolução do Senado Federal nº 61, de 10 de dezembro de 2026</a>. Em 2027 a cobrança é de 10,4% (ajuste de 0,1 ponto ligado ao IBS). A <a href="https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html" target="_blank">Lei Complementar nº 214, de 16 de janeiro de 2025</a>, que regulamenta a Reforma Tributária, reduz em 60% a alíquota dos serviços de saúde e psicologia: 10,4% × 40% = 4,16% de CBS, mais 0,1% × 40% = 0,04% de IBS, somando 4,2%, antes de eventuais créditos. A CBS é calculada na cabeça, sobre o faturamento bruto, sem abater as despesas dedutíveis do livro-caixa, que só reduzem a base do IRPF.</p>
                     </div>
                 </div>
                 <div class="tax-opt" id="iss-box">
                     <div class="tax-opt-head">
-                        <span class="rl"><label class="sw"><input type="checkbox" id="iss-on" checked onchange="recalcPF()"><span></span></label>ISS (inscrita na prefeitura)</span>
+                        <span class="rl"><label class="sw"><input type="checkbox" id="iss-on" checked onchange="recalcPF()"><span></span></label>ISS (inscrita na prefeitura) <button type="button" class="info-btn" onclick="document.getElementById('iss-info').classList.toggle('open')" aria-label="O que é o ISS">i</button></span>
                         <span class="rv neg" id="pf-iss">—</span>
                     </div>
                     <div class="iss-choices">
@@ -1256,6 +1309,11 @@
                         <span class="iss-fixo">ou valor fixo R$ <input type="text" id="iss-fixo" inputmode="decimal" placeholder="0,00" oninput="fmtMoneyISS(this);recalcPF()"></span>
                     </div>
                     <div class="iss-note" id="iss-note"></div>
+                    <div class="info-box" id="iss-info">
+                        <p><strong>O que é:</strong> o imposto municipal sobre serviços (Lei Complementar 116/2003); a psicologia está no item 4.16 da lista. A autônoma se inscreve na prefeitura e paga um valor fixo anual ou um percentual do faturamento, de 2% a 5%, conforme a lei de cada município.</p>
+                        <p><strong>Por que ter:</strong> a inscrição municipal regulariza a atividade, permite emitir nota fiscal de serviço e costuma ser exigida por clínicas, convênios e planos de saúde para contratar a profissional.</p>
+                        <p><strong>Se não tiver:</strong> a prefeitura pode cobrar o imposto dos últimos 5 anos com multa e juros, inscrever o débito em dívida ativa e protestá-lo. O valor das multas varia de cidade para cidade.</p>
+                    </div>
                 </div>
                 <div class="card-fill"></div>
                 <div class="rline subtotal"><span class="rl">Total de impostos</span><span class="rv" id="pf-total">—</span></div>
@@ -1273,10 +1331,25 @@
                     <span class="regime-tag regime-pj">Simples Nacional — Anexo III</span>
                 </div>
                 <div class="rline"><span class="rl">Faturamento bruto</span><span class="rv" id="pj-fat">—</span></div>
-                <div class="rline"><span class="rl" id="pj-das-label">DAS Simples Nacional</span><span class="rv neg" id="pj-das">—</span></div>
+                <div class="rline"><span class="rl"><span id="pj-das-label">DAS Simples Nacional</span> <button type="button" class="info-btn" onclick="document.getElementById('das-info').classList.toggle('open')" aria-label="O que é o DAS">i</button></span><span class="rv neg" id="pj-das">—</span></div>
+                <div class="info-box" id="das-info">
+                    <p><strong>O que é:</strong> a guia única mensal do Simples Nacional. Num só pagamento reúne IRPJ, CSLL, as contribuições federais, o INSS da empresa (CPP) e o ISS. Vence no dia 20 do mês seguinte.</p>
+                    <p><strong>Por que ter:</strong> é o que mantém o CNPJ em dia. Com pró-labore de pelo menos 28% da receita (Fator R), a psicologia fica no Anexo III, com alíquota a partir de 6%; abaixo disso, cai no Anexo V, a partir de 15,5%.</p>
+                    <p><strong>Se não pagar:</strong> multa de 0,33% ao dia (até 20%) mais juros Selic. Débitos em aberto impedem a certidão negativa e podem levar à exclusão do Simples Nacional e à inscrição em dívida ativa.</p>
+                </div>
                 <div class="rline"><span class="rl" id="pj-prolabore-label">Pro-labore (28% da receita)</span><span class="rv" id="pj-prolabore">—</span></div>
-                <div class="rline indent"><span class="rl">INSS sobre pro-labore</span><span class="rv neg" id="pj-inss">—</span></div>
-                <div class="rline indent"><span class="rl">IRRF sobre pro-labore</span><span class="rv" id="pj-irrf">—</span></div>
+                <div class="rline indent"><span class="rl">INSS sobre pro-labore <button type="button" class="info-btn" onclick="document.getElementById('inss-info').classList.toggle('open')" aria-label="O que é o INSS sobre pró-labore">i</button></span><span class="rv neg" id="pj-inss">—</span></div>
+                <div class="info-box" id="inss-info">
+                    <p><strong>O que é:</strong> a contribuição previdenciária da sócia sobre o pró-labore. A empresa desconta no pagamento e recolhe pela DCTFWeb.</p>
+                    <p><strong>Por que ter:</strong> garante aposentadoria, auxílio por incapacidade, salário-maternidade e pensão. É também o pró-labore com INSS que conta para o Fator R, que mantém a empresa no Anexo III.</p>
+                    <p><strong>Se não recolher:</strong> a sócia fica sem cobertura do INSS no período e a empresa responde pelo débito com multa e juros. Descontar e não repassar é apropriação indébita previdenciária, crime previsto no art. 168-A do Código Penal.</p>
+                </div>
+                <div class="rline indent"><span class="rl">IRRF sobre pro-labore <button type="button" class="info-btn" onclick="document.getElementById('irrf-info').classList.toggle('open')" aria-label="O que é o IRRF sobre pró-labore">i</button></span><span class="rv" id="pj-irrf">—</span></div>
+                <div class="info-box" id="irrf-info">
+                    <p><strong>O que é:</strong> o imposto de renda que a empresa retém ao pagar o pró-labore, pela mesma tabela do IRPF com o redutor de 2026. Em valores mais baixos, fica isento.</p>
+                    <p><strong>Por que ter:</strong> o pró-labore é renda tributável da sócia. A retenção é informada à Receita e vira crédito na declaração anual dela.</p>
+                    <p><strong>Se não reter ou recolher:</strong> a empresa responde pelo imposto com multa e juros. Reter e não repassar à Receita é crime contra a ordem tributária (Lei 8.137/1990, art. 2º, II).</p>
+                </div>
                 <div class="tax-opt contab-opt" id="contab-box">
                     <div class="tax-opt-head">
                         <span class="rl"><label class="sw"><input type="checkbox" id="contab-on" onchange="recalcPF()" aria-label="Incluir valor da Assessoria Openn"><span></span></label><span id="contab-label" hidden>Valor Assessoria Openn</span></span>
@@ -1295,6 +1368,35 @@
                 </div>
             </div>
         </div><!-- /resultado-grid -->
+
+        <!-- FAIXA RESULTADO E LUCRO -->
+        <div class="lucro-strip" id="lucro-strip">
+            <div class="tax-opt-head lucro-head">
+                <span class="rl"><label class="sw"><input type="checkbox" id="lucro-on" onchange="toggleLucro()" aria-label="Mostrar resultado e lucro do profissional"><span></span></label><span id="lucro-title" hidden>Resultado e lucro do profissional</span></span>
+            </div>
+            <div id="lucro-body" hidden>
+                <div class="lucro-seg" role="group" aria-label="Regime">
+                    <button type="button" class="lucro-opt" data-m="pf" onclick="setLucroModo('pf')">CPF</button>
+                    <button type="button" class="lucro-opt" data-m="pj" onclick="setLucroModo('pj')">CNPJ</button>
+                </div>
+                <div class="lucro-table">
+                    <div class="lrow"><span class="rl">Receita estimada</span><span class="rv" id="lc-receita">—</span></div>
+                    <div class="lrow"><span class="rl" id="lc-imp-label">Impostos</span><span class="rv neg" id="lc-impostos">—</span></div>
+                    <div class="lsec">Despesas do consultório</div>
+                    <div id="lc-despesas">
+                        <div class="lrow ldesp" data-key="aluguel"><span class="rl">Aluguel da sala</span><span class="lin">R$ <input type="text" inputmode="decimal" placeholder="0,00" class="ldv" oninput="fmtMoney(this);updateLucro()"></span></div>
+                        <div class="lrow ldesp" data-key="condominio"><span class="rl">Condomínio</span><span class="lin">R$ <input type="text" inputmode="decimal" placeholder="0,00" class="ldv" oninput="fmtMoney(this);updateLucro()"></span></div>
+                        <div class="lrow ldesp" data-key="assessoria"><span class="rl">Assessoria Financeira e Contábil</span><span class="lin">R$ <input type="text" inputmode="decimal" placeholder="0,00" class="ldv" id="lc-assessoria" oninput="fmtMoney(this);assessEdit();updateLucro()"></span></div>
+                        <div class="lrow ldesp" data-key="telefone"><span class="rl">Telefone e Internet</span><span class="lin">R$ <input type="text" inputmode="decimal" placeholder="0,00" class="ldv" oninput="fmtMoney(this);updateLucro()"></span></div>
+                        <div class="lrow ldesp" data-key="limpeza"><span class="rl">Limpeza</span><span class="lin">R$ <input type="text" inputmode="decimal" placeholder="0,00" class="ldv" oninput="fmtMoney(this);updateLucro()"></span></div>
+                    </div>
+                    <button type="button" class="lc-add" onclick="addDespesa()">+ Adicionar despesa</button>
+                    <div class="lrow lsub"><span class="rl">Total de despesas</span><span class="rv neg" id="lc-desp-total">—</span></div>
+                    <div class="lucro-net" id="lc-net"><span class="rn-label">Lucro do profissional</span><span class="rn-value" id="lc-lucro">—</span></div>
+                    <div class="carga-pct" id="lc-margem"></div>
+                </div>
+            </div>
+        </div>
 
         <!-- BANNER DIAGNOSTICO -->
         <div id="diag-banner" style="display:none;margin-top:1.5rem;"></div>
@@ -1727,6 +1829,8 @@ function enviarLead() {
             + '<a href="' + waUrl + '" target="_blank" class="diag-banner-cta">' + waSVG + bannerCTA + '</a>'
             + '</div>';
 
+        lucroRes = { fat: fat, totalPF: totalPF, totalPJ: totalPJ, contab: contabOn ? contab : 0, eco: eco };
+        updateLucro();
     }
 
     window.calcular = calcular;
@@ -1735,6 +1839,61 @@ function enviarLead() {
     window.recalcPF = function(){ calcular(true); };
     window.fmtMoneyISS = fmtMoney;
     window.fmtMoney = fmtMoney;
+
+    /* ── Resultado e lucro do profissional ── */
+    let lucroRes = null, lucroModo = null;
+    const lucroAssess = { pf: 0, pj: 0 };
+    let lucroAssessEditado = { pf: false, pj: false };
+    function parseBR(t){ return parseFloat(String(t || '').replace(/\./g,'').replace(',','.')) || 0; }
+    function fmtCampo(n){ return n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+    function syncAssess(){
+        if (!lucroModo) return;
+        if (!lucroAssessEditado.pj && lucroRes) lucroAssess.pj = lucroRes.contab || 0;
+        const el = document.getElementById('lc-assessoria');
+        if (document.activeElement !== el) el.value = lucroAssess[lucroModo] > 0 ? fmtCampo(lucroAssess[lucroModo]) : '';
+    }
+    window.assessEdit = function(){
+        lucroAssess[lucroModo] = parseBR(document.getElementById('lc-assessoria').value);
+        lucroAssessEditado[lucroModo] = document.getElementById('lc-assessoria').value.trim() !== '';
+    };
+    window.toggleLucro = function(){
+        const on = document.getElementById('lucro-on').checked;
+        document.getElementById('lucro-body').hidden = !on;
+        document.getElementById('lucro-title').hidden = !on;
+        if (on && !lucroModo) setLucroModo(lucroRes && lucroRes.eco > 0 ? 'pj' : 'pf');
+        else updateLucro();
+    };
+    window.setLucroModo = function(m){
+        lucroModo = m;
+        document.querySelectorAll('.lucro-opt').forEach(b => b.classList.toggle('on', b.dataset.m === m));
+        syncAssess();
+        updateLucro();
+    };
+    window.addDespesa = function(){
+        const row = document.createElement('div');
+        row.className = 'lrow ldesp lextra';
+        row.innerHTML = '<input type="text" class="lname" placeholder="Nome da despesa" aria-label="Nome da despesa">'
+            + '<span class="lin">R$ <input type="text" inputmode="decimal" placeholder="0,00" class="ldv" oninput="fmtMoney(this);updateLucro()">'
+            + '<button type="button" class="lrem" aria-label="Remover despesa" onclick="this.closest(\'.lrow\').remove();updateLucro()">&times;</button></span>';
+        document.getElementById('lc-despesas').appendChild(row);
+        row.querySelector('.lname').focus();
+    };
+    window.updateLucro = function(){
+        if (!lucroRes || !lucroModo) return;
+        syncAssess();
+        const receita = lucroRes.fat;
+        const impostos = lucroModo === 'pf' ? lucroRes.totalPF : lucroRes.totalPJ;
+        let desp = 0;
+        document.querySelectorAll('#lc-despesas .ldv').forEach(i => { desp += parseBR(i.value); });
+        const lucro = receita - impostos - desp;
+        document.getElementById('lc-receita').textContent = fmt(receita);
+        document.getElementById('lc-imp-label').textContent = lucroModo === 'pf' ? 'Impostos (IRPF + ISS + CBS)' : 'Impostos (DAS + INSS + IRRF)';
+        document.getElementById('lc-impostos').textContent = fmtN(impostos);
+        document.getElementById('lc-desp-total').textContent = fmtN(desp);
+        document.getElementById('lc-lucro').textContent = (lucro < 0 ? '- ' : '') + fmt(Math.abs(lucro));
+        document.getElementById('lc-net').classList.toggle('neg', lucro < 0);
+        document.getElementById('lc-margem').textContent = receita > 0 ? 'margem de lucro: ' + (lucro / receita * 100).toFixed(1).replace('.', ',') + '% da receita' : '';
+    };
 
 })();
 
