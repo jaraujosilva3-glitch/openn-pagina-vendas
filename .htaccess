@@ -1,6 +1,10 @@
 Options -MultiViews
 RewriteEngine On
 
+# Endereços alternativos do Termo de Serviço
+RewriteCond %{REQUEST_URI} !^/termo-de-servico$
+RewriteRule ^termos?-?de-?servi(c|ç)o/?$ /termo-de-servico [R=301,L,NC]
+
 # Remove .html extension from URLs
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME} !-f
