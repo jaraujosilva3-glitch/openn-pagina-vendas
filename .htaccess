@@ -9,6 +9,9 @@ RewriteRule ^termos?-?de-?servi(c|ç)o/?$ /termo-de-servico [R=301,L,NC]
 RewriteRule ^(\+|%2B)clininiciante/?$ /clininiciante [R=301,L,NC]
 RewriteRule ^(clin-iniciante/?|clininiciante/)$ /clininiciante [R=301,L,NC]
 
+# Página +Apoio e Estrutura (com e sem o sinal de +)
+RewriteRule ^((\+|%2B)clinestrutura/?|clin-estrutura/?|clinestrutura/)$ /clinestrutura [R=301,L,NC]
+
 # Remove .html extension from URLs
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME} !-f
