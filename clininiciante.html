@@ -6,9 +6,16 @@
     <title>+Clin Iniciante — Openn Psi</title>
     <meta name="description" content="Para psicólogas que estão começando a atender: organize sua rotina, declare no carnê-leão e use o +Clin com a Openn.">
     <meta name="robots" content="noindex">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" href="fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+    <style>
+        @font-face { font-family: 'Montserrat'; font-weight: 300; font-style: normal; font-display: swap; src: url(fonts/montserrat.woff2) format('woff2'); }
+        @font-face { font-family: 'Montserrat'; font-weight: 400; font-style: normal; font-display: swap; src: url(fonts/montserrat.woff2) format('woff2'); }
+        @font-face { font-family: 'Montserrat'; font-weight: 700; font-style: normal; font-display: swap; src: url(fonts/montserrat.woff2) format('woff2'); }
+        @font-face { font-family: 'Montserrat'; font-weight: 800; font-style: normal; font-display: swap; src: url(fonts/montserrat.woff2) format('woff2'); }
+    </style>
+    <link rel="preconnect" href="https://www.youtube.com">
+    <link rel="preconnect" href="https://www.youtube-nocookie.com">
+    <link rel="preconnect" href="https://i.ytimg.com">
     <style>
         :root { --gold: rgb(213,171,57); --gold-d: rgb(176,135,25); --gold-light: rgba(213,171,57,0.10); --gold-border: rgba(213,171,57,0.28); --petrol: rgb(1,91,127); --petrol-light: rgba(1,91,127,0.07); --gray: rgb(64,64,64); --dark: #06151d; --dark-2: #0a1f2e; --off: #fafaf8; }
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -153,14 +160,14 @@
 </head>
 <body>
 
-<header class="hd"><div class="wrap"><img src="images/openn-logo.png" alt="Openn Psi"></div></header>
+<header class="hd"><div class="wrap"><img src="images/openn-logo.webp" alt="Openn Psi"></div></header>
 
 <section class="hero">
     <div class="wrap">
         <span class="lb">Para quem está começando</span>
         <h1>Comece certo e <em>nunca mais se preocupe</em> com falta de apoio</h1>
         <p class="sub">Assista ao vídeo: em 5 minutos você entende o que organizar agora, no início dos atendimentos, e por quê.</p>
-        <div class="video" id="video" data-youtube-id="2uK4vqymyhc">
+        <div class="video" id="video" style="background-image:url(https://i.ytimg.com/vi/2uK4vqymyhc/hqdefault.jpg);background-size:cover;background-position:center" data-youtube-id="2uK4vqymyhc">
             <div class="ph" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>Vídeo em breve</div>
         </div>
         <div class="trust">

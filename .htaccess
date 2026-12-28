@@ -13,3 +13,22 @@ RewriteRule ^(clin-iniciante/?|clininiciante/)$ /clininiciante [R=301,L,NC]
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^([^\.]+)$ $1.html [NC,L]
+
+
+# Velocidade: compressão dos textos
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml
+</IfModule>
+
+# Velocidade: imagens e fonte ficam guardadas no navegador de quem visita
+<IfModule mod_headers.c>
+<FilesMatch "\.(webp|png|jpe?g|svg)$">
+Header set Cache-Control "public, max-age=2592000"
+</FilesMatch>
+<FilesMatch "\.woff2$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+<FilesMatch "\.html$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+</IfModule>
