@@ -156,6 +156,17 @@
             .video .snd { font-size: 0.68rem; padding: 0.55rem 1rem; bottom: 1rem; }
             .st.on::before { content: "Você aqui"; top: -1.6rem; font-size: 0.6rem; white-space: nowrap; letter-spacing: 0.06em; }
         }
+        /* Topo compacto: o vídeo é o destaque */
+        .hd .wrap { padding-top: 0.7rem; padding-bottom: 0.4rem; }
+        .hd img { height: 44px; }
+        .hero { padding-top: 0.4rem; }
+        .hero .lb { margin-bottom: 0.6rem; padding: 0.3rem 1rem; font-size: 0.64rem; }
+        .hero h1 { font-size: clamp(1.2rem, 2.7vw, 1.9rem); max-width: 860px; }
+        #video { max-width: min(960px, calc((100vh - 235px) * 16 / 9)); min-width: min(100%, 640px); margin-top: 1rem; }
+        @media (max-width: 720px) {
+            .hd img { height: 38px; }
+            .hero .wrap { padding: 0 0.6rem; }
+        }
     </style>
 </head>
 <body>
@@ -166,10 +177,10 @@
     <div class="wrap">
         <span class="lb">Para quem está começando</span>
         <h1>Comece certo e <em>nunca mais se preocupe</em> com falta de apoio</h1>
-        <p class="sub">Assista ao vídeo: em 5 minutos você entende o que organizar agora, no início dos atendimentos, e por quê.</p>
         <div class="video" id="video" style="background-image:url(https://i.ytimg.com/vi/2uK4vqymyhc/hqdefault.jpg);background-size:cover;background-position:center" data-youtube-id="2uK4vqymyhc">
             <div class="ph" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>Vídeo em breve</div>
         </div>
+        <p class="sub">Assista ao vídeo: em 5 minutos você entende o que organizar agora, no início dos atendimentos, e por quê.</p>
         <div class="trust">
             <div><b>+5</b>anos cuidando de psicólogas</div>
             <div><b>+500</b>profissionais atendidas</div>
@@ -320,36 +331,55 @@
 <script>
     var WA = 'https://wa.me/5562996550808?text=' + encodeURIComponent('Olá! Vim pela página da Openn e quero fazer a contratação com um especialista.');
     document.querySelectorAll('a.wa').forEach(function (a) { a.href = WA; });
-    (function () {
-        var v2 = document.getElementById('video2'), id2 = v2.getAttribute('data-youtube-id'), b = v2.querySelector('button');
-        if (id2) b.querySelector('em').textContent = 'Toque para assistir';
-        b.addEventListener('click', function () {
-            if (!id2) return;
-            v2.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id2 + '?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="Vídeo: o que o +Clin faz por você" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
-        });
-    })();
-    var v = document.getElementById('video'), id = v.getAttribute('data-youtube-id');
+    var SEM_LEGENDA = { rel: 0, playsinline: 1, iv_load_policy: 3, autoplay: 1 };
+    function semLegenda(p) { try { p.unloadModule('captions'); p.unloadModule('cc'); } catch (e) {} }
+
+    /* Vídeo principal: tenta abrir com som; se o navegador bloquear, começa mudo e liga o som no primeiro toque */
+    var v = document.getElementById('video'), id = v.getAttribute('data-youtube-id'), pronto = false;
     if (id) {
         v.innerHTML = '<div id="yt"></div><button type="button" class="snd" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Toque para ativar o som</button><div class="bar" role="progressbar" aria-label="Progresso do vídeo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>';
-        var bar = v.querySelector('.bar'), fill = bar.firstChild, snd = v.querySelector('.snd'), player, timer;
-        snd.addEventListener('click', function () { try { player.unMute(); player.setVolume(100); if (player.getPlayerState() !== YT.PlayerState.PLAYING) player.playVideo(); } catch (e) {} snd.hidden = true; });
+        var bar = v.querySelector('.bar'), fill = bar.firstChild, snd = v.querySelector('.snd'), player, timer, tocou = false, mudo = false;
+        function ligarSom() {
+            if (!mudo) return;
+            mudo = false; snd.hidden = true;
+            try { player.unMute(); player.setVolume(100); player.playVideo(); semLegenda(player); } catch (e) {}
+        }
+        function comecarMudo() {
+            if (tocou || mudo) return;
+            mudo = true; snd.hidden = false;
+            player.mute(); player.playVideo();
+        }
+        snd.addEventListener('click', ligarSom);
+        ['click', 'keydown'].forEach(function (ev) {
+            document.addEventListener(ev, function (e) { if (!e.target.closest || !e.target.closest('a, #video2')) ligarSom(); });
+        });
         function tick() {
             try {
                 var d = player.getDuration(), t = player.getCurrentTime();
                 if (d > 0) { var p = Math.min(100, t / d * 100); fill.style.width = p + '%'; bar.setAttribute('aria-valuenow', Math.round(p)); }
+                if (mudo && !player.isMuted()) { mudo = false; snd.hidden = true; }
             } catch (e) {}
         }
         window.onYouTubeIframeAPIReady = function () {
+            pronto = true;
             player = new YT.Player('yt', {
                 host: 'https://www.youtube-nocookie.com',
                 videoId: id,
                 width: '100%', height: '100%',
-                playerVars: { rel: 0, modestbranding: 1, playsinline: 1, autoplay: 1, mute: 1 },
+                playerVars: SEM_LEGENDA,
                 events: {
-                    onReady: function (e) { var f = e.target.getIframe(); f.title = 'Vídeo: como começar certo com a Openn'; e.target.mute(); e.target.playVideo(); snd.hidden = false; tick(); },
+                    onReady: function (e) {
+                        e.target.getIframe().title = 'Vídeo: como começar certo com a Openn';
+                        semLegenda(player);
+                        player.unMute(); player.setVolume(100); player.playVideo();
+                        setTimeout(function () { var c = 1; try { c = player.getPlayerState(); } catch (x) {} setTimeout(comecarMudo, c === YT.PlayerState.BUFFERING ? 2500 : 0); }, 1500);
+                        tick();
+                    },
+                    onAutoplayBlocked: comecarMudo,
+                    onApiChange: function () { semLegenda(player); },
                     onStateChange: function (e) {
                         clearInterval(timer);
-                        if (e.data === YT.PlayerState.PLAYING) { timer = setInterval(tick, 250); try { if (!player.isMuted()) snd.hidden = true; } catch (x) {} }
+                        if (e.data === YT.PlayerState.PLAYING) { tocou = true; semLegenda(player); timer = setInterval(tick, 250); }
                         tick();
                     }
                 }
@@ -357,6 +387,29 @@
         };
         var s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
     }
+
+    /* Vídeo do +Clin: toca ao clicar, com som, e pausa o principal */
+    (function () {
+        var v2 = document.getElementById('video2'), id2 = v2.getAttribute('data-youtube-id'), b = v2.querySelector('button');
+        if (id2) b.querySelector('em').textContent = 'Toque para assistir';
+        b.addEventListener('click', function () {
+            if (!id2) return;
+            try { player.pauseVideo(); } catch (e) {}
+            if (!pronto) {
+                v2.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id2 + '?autoplay=1&rel=0&playsinline=1" title="Vídeo: o que o +Clin faz por você" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+                return;
+            }
+            v2.innerHTML = '<div id="yt2"></div>';
+            var p2 = new YT.Player('yt2', {
+                host: 'https://www.youtube-nocookie.com', videoId: id2, width: '100%', height: '100%', playerVars: SEM_LEGENDA,
+                events: {
+                    onReady: function (e) { e.target.getIframe().title = 'Vídeo: o que o +Clin faz por você'; semLegenda(p2); p2.playVideo(); },
+                    onApiChange: function () { semLegenda(p2); },
+                    onStateChange: function (e) { if (e.data === YT.PlayerState.PLAYING) semLegenda(p2); }
+                }
+            });
+        });
+    })();
 </script>
 </body>
 </html>
