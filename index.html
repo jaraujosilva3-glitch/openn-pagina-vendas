@@ -146,11 +146,11 @@
             display: inline-block;
             background: var(--gold-light);
             color: var(--gold);
-            font-size: 0.62rem;
+            font-size: 0.8rem;
             font-weight: 700;
-            letter-spacing: 0.22em;
+            letter-spacing: 0.18em;
             text-transform: uppercase;
-            padding: 0.38rem 1.1rem;
+            padding: 0.5rem 1.4rem;
             border: 1px solid var(--gold-border);
             margin-bottom: 1rem;
             border-radius: var(--radius-pill);
@@ -689,7 +689,7 @@
                 radial-gradient(ellipse 70% 50% at 0% 20%, rgba(213,171,57,0.04) 0%, transparent 100%),
                 radial-gradient(circle at 1px 1px, rgba(255,255,255,0.045) 1px, transparent 0);
             background-size: auto, auto, 28px 28px;
-            padding: 4rem 0;
+            padding: 2rem 0 3rem;
         }
         #amplificacao h2 { color: var(--white); }
         #amplificacao p  { color: rgba(255,255,255,0.75); }
@@ -853,7 +853,7 @@
                 radial-gradient(ellipse 70% 50% at 100% 20%, rgba(213,171,57,0.04) 0%, transparent 100%),
                 radial-gradient(circle at 1px 1px, rgba(255,255,255,0.045) 1px, transparent 0);
             background-size: auto, auto, 28px 28px;
-            padding: 5rem 0;
+            padding: 3.5rem 0 2rem;
         }
         #processo h2 { color: var(--white); }
         #processo .proc-sub { color: rgba(255,255,255,0.82); font-size: 1rem; margin-top: 0.75rem; }
@@ -863,7 +863,7 @@
             grid-template-columns: 1fr 1.1fr;
             gap: 4rem;
             align-items: center;
-            margin-top: 3rem;
+            margin-top: 2.25rem;
         }
         @media (max-width: 860px) { .processo-grid { grid-template-columns: 1fr; } }
 
@@ -981,7 +981,7 @@
                 radial-gradient(ellipse 60% 40% at 50% 0%, rgba(213,171,57,0.04) 0%, transparent 100%),
                 radial-gradient(circle at 1px 1px, rgba(255,255,255,0.045) 1px, transparent 0);
             background-size: auto, auto, 28px 28px;
-            padding: 3.5rem 0;
+            padding: 2.5rem 0;
         }
         #autoridade h2 { color: var(--white); }
         #autoridade p  { color: rgba(255,255,255,0.82); }
@@ -1311,7 +1311,7 @@
                 radial-gradient(circle at 1px 1px, rgba(255,255,255,0.045) 1px, transparent 0),
                 linear-gradient(to bottom, #0e2d42 0%, #06151d 100%);
             background-size: 28px 28px, auto;
-            padding: 5rem 0 2rem;
+            padding: 3.25rem 0 2rem;
         }
         #oferta h2 { color: var(--white); }
         #oferta p  { color: rgba(255,255,255,0.6); }
@@ -1624,7 +1624,7 @@
         /* ─────────────────────────────────────
            SECTION 11 — FAQ
         ───────────────────────────────────── */
-        #faq { background: var(--petrol); padding-top: 3rem; }
+        #faq { background: var(--petrol); padding-top: 2rem; padding-bottom: 1.5rem; }
         .faq-divisor {
             text-align: center;
             padding: 4.5rem 0 2.5rem;
@@ -1664,9 +1664,9 @@
         .faq-ans.open { display: block; }
         .faq-cta {
             text-align: center;
-            padding: 3rem 0 1rem;
+            padding: 2rem 0 0.5rem;
             border-top: 1px solid rgba(255,255,255,0.1);
-            margin-top: 2.5rem;
+            margin-top: 1.75rem;
         }
         .faq-cta p {
             font-size: 0.95rem;
@@ -2094,6 +2094,34 @@
             /* FAQ */
             .faq-btn { font-size: 0.8rem; padding: 1rem 0.9rem; }
         }
+
+        /* COMPARATIVO OUTRAS EMPRESAS vs OPENN */
+        #comparativo { background: var(--white); }
+        .cmp-box { position: relative; z-index: 2; max-width: 920px; margin: 2rem auto 0; background: #fff; border: 1px solid rgba(1,91,127,0.12); border-radius: 20px; box-shadow: 0 4px 24px rgba(1,91,127,0.08); overflow: hidden; }
+        .cmp-row { display: grid; grid-template-columns: 24% 1fr 1fr; }
+        .cmp-row > div { padding: 1rem 1.1rem; font-size: 0.88rem; line-height: 1.55; }
+        .cmp-row:nth-child(even) > div { background: #f4f7f9; }
+        .cmp-row:nth-child(even) > .cmp-n { background: rgba(213,171,57,0.14); }
+        .cmp-k { font-weight: 700; color: var(--petrol); }
+        .cmp-o { color: #2a2a2a; font-weight: 400; }
+        .cmp-n { color: #06151d; background: rgba(213,171,57,0.08); font-weight: 400; }
+        .cmp-hd > div { padding: 1.2rem 1rem; text-align: center; font-weight: 800; font-size: 0.95rem; }
+        .cmp-hd .cmp-o { background: #e9ecee !important; color: #2a2a2a; font-weight: 700; }
+        .cmp-hd .cmp-n { background: #06151d !important; color: #fff; }
+        .cmp-hd .cmp-n em { color: var(--gold); font-style: normal; }
+        .cmp-hd .cmp-k { background: #fff !important; }
+        .cmp-x, .cmp-v { display: flex; gap: 0.5rem; align-items: flex-start; }
+        .cmp-x::before { content: "✕"; color: #7a7a7a; font-weight: 700; flex-shrink: 0; }
+        .cmp-v::before { content: "✓"; color: rgb(176,135,25); font-weight: 800; flex-shrink: 0; }
+        .cmp-box ul { margin: 0; padding-left: 1.1rem; }
+        .cmp-nota { max-width: 920px; margin: 0.9rem auto 0; font-size: 0.72rem; color: rgba(64,64,64,0.75); }
+        @media (max-width: 640px) {
+            .cmp-row { grid-template-columns: 1fr 1fr; }
+            .cmp-row > .cmp-k { grid-column: 1 / -1; padding-bottom: 0.25rem; }
+            .cmp-row > div { padding: 0.75rem 0.85rem; font-size: 0.8rem; }
+            .cmp-row:not(.cmp-hd) > .cmp-o, .cmp-row:not(.cmp-hd) > .cmp-n { padding-top: 0.5rem; }
+            .cmp-hd > .cmp-k { display: none; }
+        }
     </style>
     
     <!-- Meta Pixel Code -->
@@ -2384,6 +2412,10 @@
                 </figure>
             </div>
             <div class="pq">
+                <div class="pq-hd">
+                    <p class="pq-tt">Seu consultório inteiro,<br><span>cuidado por uma só equipe.</span></p>
+                    <div class="gold-line"></div>
+                </div>
                 <div class="pq-grid">
                     <div class="pq-c f">
                         <div class="pq-ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572" /><path d="M12 6l-3.293 3.293a1 1 0 0 0 0 1.414l.543 .543c.69 .69 1.81 .69 2.5 0l1 -1a3.182 3.182 0 0 1 4.5 0l2.25 2.25" /><path d="M12.5 15.5l2 2" /><path d="M15 13l2 2" /></svg></div>
@@ -2436,10 +2468,6 @@
                 </div>
             </div>
 
-            <div class="pq-hd">
-                <p class="pq-tt">Seu consultório inteiro,<br><span>cuidado por uma só equipe.</span></p>
-                <div class="gold-line"></div>
-            </div>
             <p class="tc mt2">Uma equipe de especialistas dedicada exclusivamente a psicólogos — <strong style="color:var(--gold);font-weight:800;">e só a psicólogos.</strong></p>
 
             <div class="pilares-grid">
@@ -2459,6 +2487,30 @@
 
             <p class="pilares-frase">Contabilidade, direcionamento financeiro e tecnologia, <strong>tudo num só lugar.</strong></p>
         </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     COMPARATIVO — OUTRAS EMPRESAS vs OPENN
+══════════════════════════════════════ -->
+<section id="comparativo">
+    <div class="container">
+        <div class="tc">
+            <div class="section-label">Outras empresas vs Openn Psi</div>
+            <h2 class="mt2">A segurança de uma empresa especializada</h2>
+            <div class="gold-line"></div>
+        </div>
+        <div class="cmp-box" role="table" aria-label="Comparação entre outras contabilidades e a Openn Psi">
+            <div class="cmp-row cmp-hd" role="row"><div class="cmp-k" role="columnheader"></div><div class="cmp-o" role="columnheader">Outras contabilidades</div><div class="cmp-n" role="columnheader">Openn <em>Psi</em></div></div>
+            <div class="cmp-row" role="row"><div class="cmp-k" role="rowheader">Especialização</div><div class="cmp-o" role="cell"><span class="cmp-x">Contabilidade genérica e pequena, que não entende de psicologia.</span></div><div class="cmp-n" role="cell"><span class="cmp-v">Empresa grande e especializada no ramo da psicologia.</span></div></div>
+            <div class="cmp-row" role="row"><div class="cmp-k" role="rowheader">Finanças e contabilidade</div><div class="cmp-o" role="cell"><span class="cmp-x">Não te ajudam a organizar suas finanças.</span></div><div class="cmp-n" role="cell"><span class="cmp-v">Todo o trabalho financeiro e contábil com uma só mensalidade.</span></div></div>
+            <div class="cmp-row" role="row"><div class="cmp-k" role="rowheader">Sua importância</div><div class="cmp-o" role="cell"><span class="cmp-x">Você é o menor cliente, com baixa relevância.</span></div><div class="cmp-n" role="cell"><span class="cmp-v">Psicólogos são o nosso foco: você é o cliente que importa.</span></div></div>
+            <div class="cmp-row" role="row"><div class="cmp-k" role="rowheader">Notas fiscais</div><div class="cmp-o" role="cell"><span class="cmp-x">Ninguém emite suas notas: você faz tudo.</span></div><div class="cmp-n" role="cell"><span class="cmp-v">Emitimos suas notas fiscais.</span></div></div>
+            <div class="cmp-row" role="row"><div class="cmp-k" role="rowheader">Abertura de CNPJ</div><div class="cmp-o" role="cell"><span class="cmp-x">Paga.</span></div><div class="cmp-n" role="cell"><span class="cmp-v">Gratuita.</span></div></div>
+            <div class="cmp-row" role="row"><div class="cmp-k" role="rowheader">Canais de atendimento</div><div class="cmp-o" role="cell"><ul><li>WhatsApp</li></ul></div><div class="cmp-n" role="cell"><ul><li>Telefone</li><li>WhatsApp</li><li>Videoconferência</li><li>Reuniões individuais</li></ul></div></div>
+            <div class="cmp-row" role="row"><div class="cmp-k" role="rowheader">Gestão do dia a dia</div><div class="cmp-o" role="cell"><span class="cmp-x">Você contrata à parte e faz todo o trabalho burocrático.</span></div><div class="cmp-n" role="cell"><span class="cmp-v">Plataforma +Clin que ajuda você na gestão do dia a dia, inclusa em todos os planos.</span></div></div>
+        </div>
+        <p class="cmp-nota">Comparação com contabilidades genéricas, não especializadas em psicologia.</p>
     </div>
 </section>
 
@@ -2643,7 +2695,7 @@
 <section id="faq">
     <div class="container">
         <div class="section-label">Tire suas dúvidas</div>
-        <h2 style="margin-top: 1.25rem;">Perguntas frequentes</h2>
+        <h2 style="margin-top: 0.15rem;">Perguntas frequentes</h2>
         <div class="gold-line-left"></div>
 
         <div class="faq-grid">
