@@ -38,6 +38,8 @@
         .hero .sub { color: rgba(255,255,255,0.75); }
         .video { position: relative; max-width: 860px; margin: 2rem auto 0; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: var(--dark-2); border: 1px solid rgba(213,171,57,0.25); box-shadow: 0 20px 60px rgba(0,0,0,0.45); }
         .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+        .video .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: rgba(255,255,255,0.12); pointer-events: none; z-index: 2; }
+        .video .bar i { display: block; height: 100%; width: 0; background: var(--gold); transition: width .25s linear; }
         .video .ph { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.9rem; color: rgba(255,255,255,0.6); font-size: 0.85rem; }
         .video .ph span { width: 76px; height: 76px; border-radius: 50%; background: var(--gold); display: flex; align-items: center; justify-content: center; }
         .video .ph svg { width: 30px; height: 30px; margin-left: 5px; color: var(--dark); }
@@ -294,13 +296,31 @@
     document.querySelectorAll('a.wa').forEach(function (a) { a.href = WA; });
     var v = document.getElementById('video'), id = v.getAttribute('data-youtube-id');
     if (id) {
-        v.innerHTML = '';
-        var f = document.createElement('iframe');
-        f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?rel=0&modestbranding=1&playsinline=1';
-        f.title = 'Vídeo: como começar certo com a Openn';
-        f.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen';
-        f.allowFullscreen = true;
-        v.appendChild(f);
+        v.innerHTML = '<div id="yt"></div><div class="bar" role="progressbar" aria-label="Progresso do vídeo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>';
+        var bar = v.querySelector('.bar'), fill = bar.firstChild, player, timer;
+        function tick() {
+            try {
+                var d = player.getDuration(), t = player.getCurrentTime();
+                if (d > 0) { var p = Math.min(100, t / d * 100); fill.style.width = p + '%'; bar.setAttribute('aria-valuenow', Math.round(p)); }
+            } catch (e) {}
+        }
+        window.onYouTubeIframeAPIReady = function () {
+            player = new YT.Player('yt', {
+                host: 'https://www.youtube-nocookie.com',
+                videoId: id,
+                width: '100%', height: '100%',
+                playerVars: { rel: 0, modestbranding: 1, playsinline: 1 },
+                events: {
+                    onReady: function (e) { var f = e.target.getIframe(); f.title = 'Vídeo: como começar certo com a Openn'; tick(); },
+                    onStateChange: function (e) {
+                        clearInterval(timer);
+                        if (e.data === YT.PlayerState.PLAYING) timer = setInterval(tick, 250);
+                        tick();
+                    }
+                }
+            });
+        };
+        var s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
     }
 </script>
 </body>
