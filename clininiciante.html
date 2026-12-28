@@ -164,8 +164,17 @@
         .hero h1 { font-size: clamp(1.2rem, 2.7vw, 1.9rem); max-width: 860px; }
         #video { max-width: min(960px, calc((100vh - 235px) * 16 / 9)); min-width: min(100%, 640px); margin-top: 1rem; }
         @media (max-width: 720px) {
-            .hd img { height: 38px; }
-            .hero .wrap { padding: 0 0.6rem; }
+            .hd .wrap { padding-top: 0.5rem; padding-bottom: 0.2rem; }
+            .hd img { height: 32px; }
+            .hero { padding-top: 0.6rem; }
+            .hero h1 { font-size: min(1.2rem, 4.7vw); margin: 0 -0.8rem; text-wrap: balance; }
+            .hero .wrap { display: flex; flex-direction: column; align-items: center; }
+            #video { order: 1; width: 100vw; max-width: none; margin: 0.8rem -1.25rem 0; border-radius: 0; border-left: 0; border-right: 0; }
+            .hero .lb { order: 2; margin: 1.1rem 0 0; }
+            .hero .sub { order: 3; margin-top: 0.7rem; }
+            .hero .btn { order: 4; margin-top: 1.2rem; width: 100%; padding-left: 1rem; padding-right: 1rem; }
+            .hero .trust { order: 5; }
+            .video .snd { font-size: 0.78rem; min-height: 46px; padding: 0.6rem 1.2rem; }
         }
     </style>
 </head>
@@ -307,7 +316,7 @@
     <div class="wrap">
         <div class="tc">
             <span class="lb">Resumindo</span>
-            <h2>Você não precisa fazer <em>isso sozinha</em></h2>
+            <h2>Você começando a sua clínica <em>com tranquilidade</em></h2>
             <div class="gl"></div>
         </div>
         <div class="check">
