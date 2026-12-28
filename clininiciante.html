@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>+Clin Iniciante — Openn Psi</title>
+    <meta name="description" content="Para psicólogas que estão começando a atender: organize sua rotina, declare no carnê-leão e use o +Clin com a Openn.">
+    <meta name="robots" content="noindex">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: rgb(213,171,57); --gold-d: rgb(176,135,25); --gold-light: rgba(213,171,57,0.10); --gold-border: rgba(213,171,57,0.28); --petrol: rgb(1,91,127); --petrol-light: rgba(1,91,127,0.07); --gray: rgb(64,64,64); --dark: #06151d; --dark-2: #0a1f2e; --off: #fafaf8; }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { overflow-x: hidden; scroll-behavior: smooth; }
+        body { font-family: 'Montserrat', sans-serif; font-weight: 300; color: var(--gray); background: var(--off); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+        img { max-width: 100%; }
+        .wrap { max-width: 980px; margin: 0 auto; padding: 0 1.25rem; }
+        .lb { display: inline-block; background: var(--gold-light); color: var(--gold); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; padding: 0.45rem 1.2rem; border: 1px solid var(--gold-border); border-radius: 999px; margin-bottom: 1rem; }
+        h1, h2 { font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.18; }
+        h2 { font-size: clamp(1.35rem, 3.6vw, 1.9rem); color: var(--petrol); }
+        h2 em, h1 em { font-style: normal; color: var(--gold); }
+        .gl { width: 56px; height: 3px; background: var(--gold); margin: 0.9rem auto 0; }
+        .tc { text-align: center; }
+        .sub { max-width: 640px; margin: 1rem auto 0; font-size: 0.98rem; }
+        section { padding: 3.5rem 0; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 52px; padding: 0.9rem 1.9rem; border-radius: 999px; background: var(--gold); color: var(--dark); font-weight: 800; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(213,171,57,0.35); }
+        .btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+        .btn svg { width: 20px; height: 20px; }
+
+        /* Header + hero */
+        .hd { background: var(--dark); }
+        .hd .wrap { display: flex; align-items: center; justify-content: center; padding-top: 1.3rem; padding-bottom: 1.3rem; }
+        .hd img { height: 38px; width: auto; filter: brightness(0) invert(1); }
+        .hero { background: var(--dark); padding: 1.5rem 0 4rem; color: #fff; text-align: center; }
+        .hero h1 { font-size: clamp(1.6rem, 5vw, 2.6rem); color: #fff; max-width: 820px; margin: 0 auto; }
+        .hero .sub { color: rgba(255,255,255,0.75); }
+        .video { position: relative; max-width: 860px; margin: 2rem auto 0; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: var(--dark-2); border: 1px solid rgba(213,171,57,0.25); box-shadow: 0 20px 60px rgba(0,0,0,0.45); }
+        .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+        .video .ph { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.9rem; color: rgba(255,255,255,0.6); font-size: 0.85rem; }
+        .video .ph span { width: 76px; height: 76px; border-radius: 50%; background: var(--gold); display: flex; align-items: center; justify-content: center; }
+        .video .ph svg { width: 30px; height: 30px; margin-left: 5px; color: var(--dark); }
+        .trust { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.6rem 2rem; margin-top: 1.6rem; font-size: 0.82rem; color: rgba(255,255,255,0.7); }
+        .trust b { color: var(--gold); font-weight: 800; font-size: 1.05rem; margin-right: 0.3rem; }
+        .hero .btn { margin-top: 1.8rem; }
+
+        /* Duas psicólogas */
+        .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 2.2rem; }
+        .ps { background: #fff; border-radius: 18px; padding: 1.75rem 1.5rem; border: 1px solid rgba(1,91,127,0.1); box-shadow: 0 4px 20px rgba(1,91,127,0.06); }
+        .ps .tag { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+        .ps .val { font-size: 1.6rem; font-weight: 800; color: var(--dark); margin: 0.4rem 0 0.8rem; }
+        .ps p { font-size: 0.9rem; }
+        .ps.ok { border-top: 4px solid var(--petrol); }
+        .ps.ok .tag { color: var(--petrol); }
+        .ps.no { border-top: 4px solid #c0392b; }
+        .ps.no .tag { color: #a5281b; }
+        .ps .res { margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed rgba(64,64,64,0.2); font-weight: 700; font-size: 0.88rem; }
+        .ps.ok .res { color: var(--petrol); }
+        .ps.no .res { color: #a5281b; }
+        .alert { margin-top: 1.5rem; background: var(--dark); color: rgba(255,255,255,0.85); border-radius: 18px; padding: 1.6rem 1.5rem; display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; align-items: center; }
+        .alert .big { font-size: clamp(2.2rem, 7vw, 3.2rem); font-weight: 800; color: var(--gold); line-height: 1; }
+        .alert p { font-size: 0.9rem; }
+        .alert small { display: block; margin-top: 0.4rem; font-size: 0.7rem; color: rgba(255,255,255,0.5); }
+
+        /* Escada */
+        #escada { background: #fff; }
+        .stairs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; align-items: end; margin-top: 2.4rem; }
+        .st { border-radius: 14px 14px 0 0; padding: 1rem 0.9rem; background: var(--petrol-light); border: 1px solid rgba(1,91,127,0.12); color: var(--petrol); font-weight: 700; font-size: 0.85rem; display: flex; flex-direction: column; justify-content: flex-end; }
+        .st small { font-weight: 800; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.7; }
+        .st:nth-child(1) { height: 110px; } .st:nth-child(2) { height: 150px; } .st:nth-child(3) { height: 190px; } .st:nth-child(4) { height: 230px; }
+        .st.on { background: var(--gold); border-color: var(--gold); color: var(--dark); position: relative; }
+        .st.on::before { content: "Você está aqui"; position: absolute; top: -2rem; left: 0; right: 0; text-align: center; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-d); }
+        .stairs-note { max-width: 640px; margin: 1.6rem auto 0; text-align: center; font-size: 0.95rem; }
+        .stairs-note b { color: var(--petrol); font-weight: 700; }
+
+        /* Passos */
+        .steps { display: grid; gap: 1rem; margin-top: 2.2rem; }
+        .step { display: grid; grid-template-columns: 64px 1fr; gap: 1.1rem; background: #fff; border-radius: 18px; padding: 1.4rem 1.4rem; border: 1px solid rgba(1,91,127,0.1); box-shadow: 0 4px 20px rgba(1,91,127,0.05); }
+        .step .n { width: 64px; height: 64px; border-radius: 16px; background: var(--dark); color: var(--gold); font-weight: 800; font-size: 1.5rem; display: flex; align-items: center; justify-content: center; }
+        .step h3 { font-size: 1.02rem; font-weight: 800; color: var(--petrol); margin-bottom: 0.3rem; }
+        .step p { font-size: 0.9rem; }
+        .result { margin-top: 1.5rem; text-align: center; background: var(--gold-light); border: 1px solid var(--gold-border); border-radius: 18px; padding: 1.4rem 1.25rem; font-size: 0.98rem; color: var(--dark); }
+        .result b { font-weight: 800; }
+
+        /* +Clin */
+        #clin { background: var(--dark); color: rgba(255,255,255,0.8); }
+        #clin h2 { color: #fff; }
+        .feat { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.9rem; margin-top: 2rem; }
+        .ft { background: rgba(255,255,255,0.04); border: 1px solid rgba(213,171,57,0.2); border-radius: 16px; padding: 1.2rem 1rem; text-align: center; font-size: 0.85rem; }
+        .ft svg { width: 30px; height: 30px; color: var(--gold); margin-bottom: 0.5rem; }
+        .ft b { display: block; color: #fff; font-weight: 700; margin-bottom: 0.2rem; }
+        .plans { display: grid; grid-template-columns: 1fr 1.15fr; gap: 1.25rem; margin-top: 2.4rem; align-items: stretch; }
+        .pl { border-radius: 20px; padding: 1.8rem 1.6rem; display: flex; flex-direction: column; }
+        .pl.free { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); }
+        .pl.main { background: #fff; color: var(--gray); border: 2px solid var(--gold); position: relative; }
+        .pl .badge { position: absolute; top: -0.85rem; left: 50%; transform: translateX(-50%); background: var(--gold); color: var(--dark); font-size: 0.66rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.35rem 1rem; border-radius: 999px; white-space: nowrap; }
+        .pl h3 { font-size: 1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
+        .pl.free h3 { color: #fff; }
+        .pl.main h3 { color: var(--petrol); }
+        .pl .pr { font-size: 2.3rem; font-weight: 800; line-height: 1.1; margin: 0.6rem 0 1rem; }
+        .pl.free .pr { color: #fff; }
+        .pl.main .pr { color: var(--dark); }
+        .pl .pr small { font-size: 0.85rem; font-weight: 400; }
+        .pl ul { list-style: none; display: grid; gap: 0.55rem; font-size: 0.88rem; flex: 1; align-content: start; }
+        .pl li { display: flex; gap: 0.55rem; }
+        .pl li::before { content: "✓"; font-weight: 800; color: var(--gold); flex-shrink: 0; }
+        .pl.main li::before { color: var(--gold-d); }
+        .pl .btn { margin-top: 1.5rem; width: 100%; }
+
+        /* Fechamento */
+        #fim .check { max-width: 640px; margin: 2rem auto 0; display: grid; gap: 0.7rem; }
+        #fim .check div { display: flex; gap: 0.8rem; align-items: center; background: #fff; border-radius: 14px; padding: 0.9rem 1.1rem; border: 1px solid rgba(1,91,127,0.1); font-size: 0.92rem; }
+        #fim .check span { width: 28px; height: 28px; border-radius: 50%; background: var(--petrol); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.8rem; flex-shrink: 0; }
+        .close { margin-top: 2.4rem; text-align: center; background: var(--dark); border-radius: 22px; padding: 2.4rem 1.5rem; color: rgba(255,255,255,0.8); }
+        .close p.t { font-size: clamp(1.2rem, 3.4vw, 1.6rem); font-weight: 800; color: #fff; line-height: 1.3; }
+        .close p.t em { font-style: normal; color: var(--gold); }
+        .close .btn { margin-top: 1.5rem; }
+        footer { text-align: center; font-size: 0.72rem; color: rgba(64,64,64,0.7); padding: 0 1.25rem 2.5rem; }
+        footer a { color: var(--petrol); font-weight: 700; text-decoration: none; }
+        .wa-float { position: fixed; right: 18px; bottom: 18px; width: 58px; height: 58px; border-radius: 50%; background: #25d366; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(0,0,0,0.25); z-index: 10; }
+        .wa-float svg { width: 30px; height: 30px; color: #fff; }
+
+        @media (max-width: 720px) {
+            section { padding: 2.75rem 0; }
+            .duo, .plans { grid-template-columns: 1fr; }
+            .feat { grid-template-columns: 1fr 1fr; }
+            .alert { grid-template-columns: 1fr; text-align: center; }
+            .stairs { gap: 0.4rem; }
+            .st { font-size: 0.72rem; padding: 0.7rem 0.5rem; }
+            .st small { font-size: 0.58rem; letter-spacing: 0.06em; }
+            .st:nth-child(1) { height: 90px; } .st:nth-child(2) { height: 120px; } .st:nth-child(3) { height: 150px; } .st:nth-child(4) { height: 180px; }
+            .step { grid-template-columns: 48px 1fr; padding: 1.15rem; gap: 0.9rem; }
+            .step .n { width: 48px; height: 48px; font-size: 1.2rem; border-radius: 12px; }
+            .pl.main { margin-top: 0.8rem; }
+            .st.on::before { content: "Você aqui"; top: -1.6rem; font-size: 0.6rem; white-space: nowrap; letter-spacing: 0.06em; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="hd"><div class="wrap"><img src="images/openn-logo.png" alt="Openn Psi"></div></header>
+
+<section class="hero">
+    <div class="wrap">
+        <span class="lb">Para quem está começando</span>
+        <h1>Comece certo e <em>nunca mais se preocupe</em> com a Receita</h1>
+        <p class="sub">Assista ao vídeo: em 5 minutos você entende o que organizar agora, no início dos atendimentos, e por quê.</p>
+        <div class="video" id="video" data-youtube-id="2uK4vqymyhc">
+            <div class="ph" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>Vídeo em breve</div>
+        </div>
+        <div class="trust">
+            <div><b>+5</b>anos cuidando de psicólogas</div>
+            <div><b>+500</b>profissionais atendidas</div>
+            <div><b>100%</b>focada em psicologia</div>
+        </div>
+        <a class="btn wa" href="#" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Quero começar com a Openn</a>
+    </div>
+</section>
+
+<section id="duas">
+    <div class="wrap">
+        <div class="tc">
+            <span class="lb">O mesmo valor, dois caminhos</span>
+            <h2>Duas psicólogas. <em>R$ 4.000</em> no mês. Por Pix.</h2>
+            <div class="gl"></div>
+        </div>
+        <div class="duo">
+            <div class="ps ok">
+                <div class="tag">Psicóloga 1</div>
+                <div class="val">Declarou tudo</div>
+                <p>Emitiu os recibos no Receita Saúde e lançou os atendimentos no carnê-leão.</p>
+                <div class="res">Imposto zero e tudo em ordem.</div>
+            </div>
+            <div class="ps no">
+                <div class="tag">Psicóloga 2</div>
+                <div class="val">Não declarou nada</div>
+                <p>Achou que, se o imposto dá zero, não precisava declarar.</p>
+                <div class="res">Ela e os pacientes podem cair na malha fina, com multa e dor de cabeça.</div>
+            </div>
+        </div>
+        <div class="alert">
+            <div class="big">1 em 3</div>
+            <div>
+                <p>Bancos, fintechs e maquininhas informam à Receita quanto entrou na sua conta, e o recibo do Receita Saúde vai direto para a declaração do paciente. Em 2025, despesas médicas foram o principal motivo de malha fina: cerca de 1 em cada 3 declarações retidas.</p>
+                <small>Fonte: Receita Federal, balanço do IRPF 2025 (32,6% das retenções).</small>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="escada">
+    <div class="wrap">
+        <div class="tc">
+            <span class="lb">Onde você está</span>
+            <h2>Sua vida financeira é uma <em>escada</em></h2>
+            <div class="gl"></div>
+        </div>
+        <div class="stairs" role="list" aria-label="Escada de quatro degraus; você está no primeiro, Começando">
+            <div class="st on" role="listitem"><small>Degrau 1</small>Começando</div>
+            <div class="st" role="listitem"><small>Degrau 2</small>Carnê-leão em dia</div>
+            <div class="st" role="listitem"><small>Degrau 3</small>Crescendo</div>
+            <div class="st" role="listitem"><small>Degrau 4</small>CNPJ</div>
+        </div>
+        <p class="stairs-note">É no primeiro degrau que os hábitos se formam. <b>O que você organiza agora fica fácil para sempre;</b> o que fica para depois sai muito mais caro.</p>
+    </div>
+</section>
+
+<section id="passos">
+    <div class="wrap">
+        <div class="tc">
+            <span class="lb">O que organizar agora</span>
+            <h2>5 passos para <em>começar certo</em></h2>
+            <div class="gl"></div>
+        </div>
+        <div class="steps">
+            <div class="step"><div class="n">1</div><div><h3>Rotina organizada num sistema</h3><p>Caderno, agenda e extrato misturado são peças soltas que mais atrapalham do que ajudam. Num sistema, ficam juntos o cadastro do paciente, a agenda, os atendimentos, as finanças e os recibos, e você não esquece nenhum compromisso.</p></div></div>
+            <div class="step"><div class="n">2</div><div><h3>Dinheiro do consultório separado</h3><p>Quando tudo se mistura, você não sabe quanto ganha de verdade. Separado, você enxerga o seu lucro, decide o seu preço com segurança e sabe quanto pode tirar para você todo mês.</p></div></div>
+            <div class="step"><div class="n">3</div><div><h3>Canais oficiais da Receita</h3><p>Desde 2025, o Receita Saúde deixa a declaração dos profissionais de saúde mais ágil e transparente. Sua renda fica regularizada desde o primeiro atendimento, e o paciente fica seguro na declaração dele.</p></div></div>
+            <div class="step"><div class="n">4</div><div><h3>Declaração todo mês, no carnê-leão</h3><p>Valores acumulados por meses trazem juros, multa e recebimentos esquecidos. Todo mês em dia, nada fica para trás e você não paga imposto a mais.</p></div></div>
+            <div class="step"><div class="n">5</div><div><h3>Despesas lançadas corretamente</h3><p>Os gastos ligados à sua atividade podem e devem entrar na declaração, e reduzem o imposto. Quem não registra paga mais do que precisa.</p></div></div>
+        </div>
+        <div class="result">Com esses 5 passos você <b>sabe quanto ganha de verdade, paga o imposto certo e fica pronta para crescer.</b> O CNPJ fica para quando o consultório crescer.</div>
+    </div>
+</section>
+
+<section id="clin">
+    <div class="wrap">
+        <div class="tc">
+            <span class="lb">Feito para este momento</span>
+            <h2>Conheça o <em>+Clin</em></h2>
+            <div class="gl"></div>
+            <p class="sub">O que ninguém te ensinou na faculdade, num só lugar. É a partir dele que o nosso time faz o seu carnê-leão.</p>
+        </div>
+        <div class="feat">
+            <div class="ft"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg><b>Agenda</b>e atendimentos</div>
+            <div class="ft"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 3.1a4 4 0 0 1 0 7.8M21 21v-2a4 4 0 0 0-3-3.9"/></svg><b>Pacientes</b>cadastro completo</div>
+            <div class="ft"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg><b>Recebimentos</b>controle financeiro</div>
+            <div class="ft"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M9 13h6M9 17h4"/></svg><b>Recibos</b>sempre em dia</div>
+        </div>
+        <div class="plans">
+            <div class="pl free">
+                <h3>+Clin Gratuito</h3>
+                <div class="pr">R$ 0</div>
+                <ul>
+                    <li>Sistema +Clin completo</li>
+                    <li>Até 15 pacientes ativos</li>
+                    <li>Você mesma faz o seu carnê-leão</li>
+                </ul>
+            </div>
+            <div class="pl main">
+                <span class="badge">Recomendado para começar</span>
+                <h3>+Clin com carnê-leão</h3>
+                <div class="pr">R$ 99<small>/mês</small></div>
+                <ul>
+                    <li>Sistema +Clin</li>
+                    <li>Carnê-leão feito pelo nosso time</li>
+                    <li>Automação dos seus recibos e lançamentos</li>
+                    <li>A gente configura tudo com você</li>
+                </ul>
+                <a class="btn wa" href="#" target="_blank" rel="noopener">Quero o +Clin</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="fim">
+    <div class="wrap">
+        <div class="tc">
+            <span class="lb">Resumindo</span>
+            <h2>Você não precisa fazer <em>isso sozinha</em></h2>
+            <div class="gl"></div>
+        </div>
+        <div class="check">
+            <div><span>1</span>Rotina organizada num sistema</div>
+            <div><span>2</span>Dinheiro separado</div>
+            <div><span>3</span>Canais oficiais da Receita</div>
+            <div><span>4</span>Declaração todo mês</div>
+            <div><span>5</span>Despesas bem lançadas</div>
+        </div>
+        <div class="close">
+            <p class="t">A gente cuida da burocracia.<br><em>Você cuida dos seus pacientes.</em></p>
+            <a class="btn wa" href="#" target="_blank" rel="noopener">Falar com um especialista</a>
+        </div>
+    </div>
+</section>
+
+<footer>Openn Psi · <a href="politica-de-privacidade.html">Política de Privacidade</a></footer>
+
+<a class="wa-float wa" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg></a>
+
+<script>
+    var WA = 'https://wa.me/5562996550808?text=' + encodeURIComponent('Olá! Vim pela página da Openn e quero fazer a contratação com um especialista.');
+    document.querySelectorAll('a.wa').forEach(function (a) { a.href = WA; });
+    var v = document.getElementById('video'), id = v.getAttribute('data-youtube-id');
+    if (id) {
+        v.innerHTML = '';
+        var f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?rel=0&modestbranding=1&playsinline=1';
+        f.title = 'Vídeo: como começar certo com a Openn';
+        f.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+        f.allowFullscreen = true;
+        v.appendChild(f);
+    }
+</script>
+</body>
+</html>
