@@ -48,6 +48,8 @@
         .video .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: rgba(255,255,255,0.12); pointer-events: none; z-index: 2; }
         .video .bar i { display: block; height: 100%; width: 0; background: var(--gold); transition: width .25s linear; }
         .video .snd { position: absolute; left: 50%; bottom: 1.4rem; transform: translateX(-50%); z-index: 3; display: inline-flex; align-items: center; gap: 0.5rem; background: var(--gold); color: var(--dark); border: 0; border-radius: 999px; padding: 0.7rem 1.3rem; font-family: inherit; font-weight: 800; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; white-space: nowrap; box-shadow: 0 6px 20px rgba(0,0,0,0.35); animation: pulse 1.8s ease-in-out infinite; }
+        .video .snd[hidden], .video .tap[hidden] { display: none; }
+        .video .tap { position: absolute; inset: 0; z-index: 2; cursor: pointer; }
         .video .snd svg { width: 18px; height: 18px; }
         .video .snd:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
         @keyframes pulse { 50% { transform: translateX(-50%) scale(1.06); } }
@@ -346,16 +348,23 @@
     /* Vídeo principal: tenta abrir com som; se o navegador bloquear, começa mudo e liga o som no primeiro toque */
     var v = document.getElementById('video'), id = v.getAttribute('data-youtube-id'), pronto = false;
     if (id) {
-        v.innerHTML = '<div id="yt"></div><button type="button" class="snd" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Toque para ativar o som</button><div class="bar" role="progressbar" aria-label="Progresso do vídeo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>';
-        var bar = v.querySelector('.bar'), fill = bar.firstChild, snd = v.querySelector('.snd'), player, timer, tocou = false, mudo = false;
+        v.innerHTML = '<div id="yt"></div><div class="tap" hidden></div><button type="button" class="snd" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Toque para ativar o som</button><div class="bar" role="progressbar" aria-label="Progresso do vídeo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>';
+        var bar = v.querySelector('.bar'), fill = bar.firstChild, snd = v.querySelector('.snd'), tap = v.querySelector('.tap'), player, timer, tocou = false, mudo = false;
+        function aviso(sim) { snd.hidden = !sim; tap.hidden = !sim; }
+        /* O navegador deixa abrir com som? Se não deixar, já começa mudo, sem esperar */
+        function somLiberado() {
+            try { if (navigator.getAutoplayPolicy) return navigator.getAutoplayPolicy('mediaelement') === 'allowed'; } catch (e) {}
+            try { var A = window.AudioContext || window.webkitAudioContext, c = new A(), ok = c.state === 'running'; c.close(); return ok; } catch (e) { return false; }
+        }
         function ligarSom() {
             if (!mudo) return;
-            mudo = false; snd.hidden = true;
-            try { player.unMute(); player.setVolume(100); player.playVideo(); semLegenda(player); } catch (e) {}
+            mudo = false; aviso(false);
+            try { player.seekTo(0, true); player.unMute(); player.setVolume(100); player.playVideo(); semLegenda(player); } catch (e) {}
         }
+        function somOk() { try { return !player.isMuted(); } catch (e) { return false; } }
         function comecarMudo() {
-            if (tocou || mudo) return;
-            mudo = true; snd.hidden = false;
+            if (mudo || (tocou && somOk())) return;
+            mudo = true; aviso(true);
             player.mute(); player.playVideo();
         }
         snd.addEventListener('click', ligarSom);
@@ -366,20 +375,22 @@
             try {
                 var d = player.getDuration(), t = player.getCurrentTime();
                 if (d > 0) { var p = Math.min(100, t / d * 100); fill.style.width = p + '%'; bar.setAttribute('aria-valuenow', Math.round(p)); }
-                if (mudo && !player.isMuted()) { mudo = false; snd.hidden = true; }
+                if (mudo && !player.isMuted()) { mudo = false; aviso(false); }
             } catch (e) {}
         }
         window.onYouTubeIframeAPIReady = function () {
             pronto = true;
+            var comSom = somLiberado();
             player = new YT.Player('yt', {
                 host: 'https://www.youtube-nocookie.com',
                 videoId: id,
                 width: '100%', height: '100%',
-                playerVars: SEM_LEGENDA,
+                playerVars: Object.assign({ mute: comSom ? 0 : 1 }, SEM_LEGENDA),
                 events: {
                     onReady: function (e) {
                         e.target.getIframe().title = 'Vídeo: como começar certo com a Openn';
                         semLegenda(player);
+                        if (!comSom) { comecarMudo(); tick(); return; }
                         player.unMute(); player.setVolume(100); player.playVideo();
                         setTimeout(function () { var c = 1; try { c = player.getPlayerState(); } catch (x) {} setTimeout(comecarMudo, c === YT.PlayerState.BUFFERING ? 2500 : 0); }, 1500);
                         tick();
