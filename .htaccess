@@ -15,6 +15,9 @@ RewriteRule ^((\+|%2B)clinestrutura/?|clin-estrutura/?|clinestrutura/)$ /clinest
 # Página Abrir CNPJ
 RewriteRule ^((\+|%2B)abrircnpj/?|abrir-cnpj/?|abrircnpj/)$ /abrircnpj [R=301,L,NC]
 
+# Página Já tenho CNPJ
+RewriteRule ^((\+|%2B)tenhocnpj/?|(ja-?)?tenho-?cnpj/|ja-?tenho-?cnpj|tenho-cnpj)$ /tenhocnpj [R=301,L,NC]
+
 # Remove .html extension from URLs
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME} !-f
