@@ -1,32 +1,29 @@
-Options -MultiViews
+Options -MultiViews -Indexes
 RewriteEngine On
 
 # Arquivos internos do projeto não abrem no navegador
 RewriteRule ^(\.git|\.github)(/|$) - [F,L]
-RewriteRule ^CLAUDE\.md$ - [F,L]
+RewriteRule (^|/)[^/]+\.md$ - [F,L]
 
-# Endereços alternativos do Termo de Serviço
+# Variações de endereço que levam para o endereço oficial
 RewriteCond %{REQUEST_URI} !^/termo-de-servico$
 RewriteRule ^termos?-?de-?servi(c|ç)o/?$ /termo-de-servico [R=301,L,NC]
-
-# Página +Clin Iniciante (com e sem o sinal de +)
-RewriteRule ^(\+|%2B)clininiciante/?$ /clininiciante [R=301,L,NC]
-RewriteRule ^(clin-iniciante/?|clininiciante/)$ /clininiciante [R=301,L,NC]
-
-# Página +Apoio e Estrutura (com e sem o sinal de +)
+RewriteRule ^((\+|%2B)clininiciante/?|clin-iniciante/?|clininiciante/)$ /clininiciante [R=301,L,NC]
 RewriteRule ^((\+|%2B)clinestrutura/?|clin-estrutura/?|clinestrutura/)$ /clinestrutura [R=301,L,NC]
-
-# Página Abrir CNPJ
 RewriteRule ^((\+|%2B)abrircnpj/?|abrir-cnpj/?|abrircnpj/)$ /abrircnpj [R=301,L,NC]
-
-# Página Já tenho CNPJ
 RewriteRule ^((\+|%2B)tenhocnpj/?|(ja-?)?tenho-?cnpj/|ja-?tenho-?cnpj|tenho-cnpj)$ /tenhocnpj [R=301,L,NC]
 
-# Remove .html extension from URLs
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteRule ^([^\.]+)$ $1.html [NC,L]
+# Quem abrir a pasta direto vai para o endereço oficial
+RewriteCond %{THE_REQUEST} \s/(jornada|ferramentas|institucional)/
+RewriteRule ^(?:jornada/[1-4]-|ferramentas/|institucional/)([a-z-]+)(?:/(?:index\.html)?)?$ /$1 [R=301,L]
 
+# Endereço oficial de cada subsite e a pasta dele (com e sem .html)
+RewriteRule ^clininiciante(\.html)?$ jornada/1-clininiciante/index.html [L]
+RewriteRule ^clinestrutura(\.html)?$ jornada/2-clinestrutura/index.html [L]
+RewriteRule ^abrircnpj(\.html)?$ jornada/3-abrircnpj/index.html [L]
+RewriteRule ^tenhocnpj(\.html)?$ jornada/4-tenhocnpj/index.html [L]
+RewriteRule ^(simulacao|diagnostico)(\.html)?$ ferramentas/$1/index.html [L]
+RewriteRule ^(termo-de-servico|politica-de-privacidade)(\.html)?$ institucional/$1/index.html [L]
 
 # Velocidade: compressão dos textos
 <IfModule mod_deflate.c>

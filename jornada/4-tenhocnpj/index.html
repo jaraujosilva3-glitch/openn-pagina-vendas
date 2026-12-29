@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Abrir CNPJ — Openn Psi</title>
-    <meta name="description" content="Abertura de CNPJ para psicólogas com a Openn: empresa certa, Simples Nacional, alvará e nota fiscal, com equipe especializada em psicologia.">
+    <title>Já tenho CNPJ — Openn Psi</title>
+    <meta name="description" content="Para psicólogas que já têm CNPJ: contabilidade especializada, notas fiscais, gestão do caixa e sistema +Clin em um só lugar, com a Openn.">
     <meta name="robots" content="noindex">
-    <link rel="preload" href="fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
     <style>
-        @font-face { font-family: 'Montserrat'; font-weight: 300; font-style: normal; font-display: swap; src: url(fonts/montserrat.woff2) format('woff2'); }
-        @font-face { font-family: 'Montserrat'; font-weight: 400; font-style: normal; font-display: swap; src: url(fonts/montserrat.woff2) format('woff2'); }
-        @font-face { font-family: 'Montserrat'; font-weight: 700; font-style: normal; font-display: swap; src: url(fonts/montserrat.woff2) format('woff2'); }
-        @font-face { font-family: 'Montserrat'; font-weight: 800; font-style: normal; font-display: swap; src: url(fonts/montserrat.woff2) format('woff2'); }
+        @font-face { font-family: 'Montserrat'; font-weight: 300; font-style: normal; font-display: swap; src: url(/fonts/montserrat.woff2) format('woff2'); }
+        @font-face { font-family: 'Montserrat'; font-weight: 400; font-style: normal; font-display: swap; src: url(/fonts/montserrat.woff2) format('woff2'); }
+        @font-face { font-family: 'Montserrat'; font-weight: 700; font-style: normal; font-display: swap; src: url(/fonts/montserrat.woff2) format('woff2'); }
+        @font-face { font-family: 'Montserrat'; font-weight: 800; font-style: normal; font-display: swap; src: url(/fonts/montserrat.woff2) format('woff2'); }
     </style>
     <link rel="preconnect" href="https://www.youtube.com">
     <link rel="preconnect" href="https://www.youtube-nocookie.com">
@@ -242,95 +242,195 @@
         .faq p { padding: 0 1.2rem 1.1rem; font-size: 0.9rem; }
         #duvidas { padding-bottom: 1rem; }
         @media (max-width: 720px) { .err, .docs ul { grid-template-columns: 1fr; } }
+        /* Página Já tenho CNPJ */
+        #conta { background: var(--off); }
+        #virada { background: #fff; }
+        #sobra { background: #fff; }
+        .err .tagn { display: inline-block; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #a5281b; margin-bottom: 0.3rem; }
+        .calc { background: #fff; border: 1px solid var(--gold-border); border-radius: 20px; padding: 1.6rem 1.5rem; margin: 2rem auto 0; max-width: 760px; box-shadow: 0 4px 20px rgba(1,91,127,0.06); }
+        .calc .fs { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem 2rem; }
+        .calc label { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; font-size: 0.88rem; font-weight: 400; }
+        .calc output { font-weight: 800; color: var(--petrol); font-size: 1.1rem; white-space: nowrap; }
+        .calc input { width: 100%; height: 34px; accent-color: rgb(176,135,25); cursor: pointer; }
+        .calc .tm { grid-column: 1 / -1; }
+        .calc .tm p { font-size: 0.8rem; line-height: 1.5; }
+        .calc dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; margin-top: 1.2rem; text-align: center; }
+        .calc dl div { background: var(--petrol-light); border-radius: 14px; padding: 0.9rem 0.6rem; }
+        .calc dl .d { background: var(--dark); }
+        .calc dt { font-size: 0.78rem; } .calc dd { font-size: 1.35rem; font-weight: 800; color: var(--dark); }
+        .calc .d dt { color: rgba(255,255,255,0.8); } .calc .d dd { color: var(--gold); }
+        .calc small { display: block; text-align: center; font-size: 0.74rem; margin-top: 0.9rem; }
+        .tri { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; }
+        .tri div { background: var(--petrol-light); border-radius: 18px; padding: 1.5rem 1.2rem; text-align: center; font-size: 0.9rem; }
+        .tri svg { width: 34px; height: 34px; color: var(--gold-d); margin-bottom: 0.4rem; }
+        .tri b { display: block; font-weight: 800; color: var(--petrol); font-size: 1.02rem; margin-bottom: 0.2rem; }
+        .trilha { margin-top: 2.6rem; }
+        .trilha h3 { font-size: 1.15rem; font-weight: 800; color: var(--petrol); text-align: center; line-height: 1.35; }
+        .trilha ol { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem; }
+        .trilha li { position: relative; text-align: center; padding: 0 0.8rem; font-size: 0.9rem; }
+        .trilha li:not(:last-child)::after { content: ""; position: absolute; top: 27px; left: calc(50% + 40px); width: calc(100% + 1rem - 80px); height: 2px; background: var(--gold); }
+        .trilha .n { width: 56px; height: 56px; margin: 0 auto 0.8rem; border-radius: 16px; background: var(--dark); color: var(--gold); font-weight: 800; font-size: 1.3rem; display: flex; align-items: center; justify-content: center; }
+        .trilha .n svg { width: 26px; height: 26px; }
+        .trilha .q { margin-top: 0.6rem; font-weight: 700; color: var(--petrol); line-height: 1.5; text-wrap: balance; }
+        .trilha b { display: block; font-weight: 800; color: var(--petrol); font-size: 1.02rem; margin-bottom: 0.2rem; line-height: 1.4; }
+        @media (max-width: 720px) {
+            .trilha ol { grid-template-columns: 1fr; gap: 1.5rem; }
+            .trilha li { display: grid; grid-template-columns: 48px 1fr; gap: 0.9rem; text-align: left; padding: 0; min-height: 60px; }
+            .trilha li:not(:last-child)::after { top: 54px; bottom: calc(-1.5rem + 6px); left: 23px; width: 2px; height: auto; }
+            .trilha .n { width: 48px; height: 48px; margin: 0; border-radius: 12px; font-size: 1.2rem; }
+        }
+        .disc { text-align: center; font-size: 0.74rem; margin-top: 1.1rem; }
+        .sec { background: var(--dark); color: rgba(255,255,255,0.85); border-radius: 22px; padding: 2.2rem 1.6rem; text-align: center; }
+        .sec h2 { color: #fff; } .sec p { max-width: 640px; margin: 1rem auto 0; font-size: 0.95rem; }
+        .sec .big { font-weight: 800; color: var(--gold); font-size: clamp(1.05rem, 3vw, 1.3rem); line-height: 1.4; }
+        #secretaria { padding-top: 0; background: #fff; }
+        @media (max-width: 720px) { .calc .fs, .calc dl, .tri { grid-template-columns: 1fr; } .calc dl { gap: 0.6rem; } }
+        .app { margin: 1.5rem auto 0; max-width: 760px; text-align: center; background: var(--dark); color: rgba(255,255,255,0.85); border-radius: 18px; padding: 1.4rem 1.3rem; font-size: 0.95rem; }
+        .app b { display: block; color: var(--gold); font-weight: 800; font-size: 1.1rem; margin-top: 0.2rem; }
+        #relatos { background: var(--off); }
+        .rel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; }
+        .rel figure { background: #fff; border: 1px solid rgba(1,91,127,0.1); border-radius: 18px; padding: 1.4rem 1.3rem; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 20px rgba(1,91,127,0.05); }
+        .rel blockquote { font-size: 0.88rem; }
+        .rel blockquote::before { content: "“"; display: block; font-size: 2.6rem; line-height: 0.8; font-weight: 800; color: var(--gold); }
+        .rel figcaption { margin-top: 1rem; padding-top: 0.8rem; border-top: 1px dashed rgba(64,64,64,0.2); font-size: 0.76rem; }
+        .rel figcaption b { display: block; font-weight: 800; color: var(--petrol); font-size: 0.92rem; }
+        .fit { max-width: 760px; margin: 2rem auto 0; background: #fff; border: 1px solid var(--gold-border); border-radius: 20px; padding: 1.5rem 1.4rem; }
+        .fit h3 { font-size: 1.05rem; font-weight: 800; color: var(--petrol); }
+        .fit ul { list-style: none; display: grid; gap: 0.6rem; margin-top: 0.9rem; font-size: 0.92rem; }
+        .fit li { display: flex; gap: 0.6rem; } .fit li::before { content: "✓"; font-weight: 800; color: var(--gold-d); }
+        @media (max-width: 720px) { .rel { grid-template-columns: 1fr; } }
+        .one.full { max-width: 760px; }
+        .full .pd { font-size: 0.9rem; margin-top: 0.4rem; }
+        .full .preco { padding-top: 1.1rem; }
+        .full .btn { text-align: center; }
+        @media (min-width: 721px) { .full ul { grid-template-columns: 1fr 1fr; column-gap: 1.6rem; } }
+        @media (max-width: 720px) { .full .btn { padding-left: 1.1rem; padding-right: 1.1rem; font-size: 0.78rem; } }
     </style>
 </head>
 <body>
 
-<header class="hd"><div class="wrap"><img src="images/openn-logo.webp" alt="Openn Psi"></div></header>
+<header class="hd"><div class="wrap"><img src="/images/openn-logo.webp" alt="Openn Psi"></div></header>
 
 <section class="hero">
     <div class="wrap">
-        <span class="lb">Para quem decidiu abrir o CNPJ</span>
-        <h1>Seu CNPJ aberto <em>do jeito certo</em>, desde o primeiro dia</h1>
-        <div class="video" id="video" style="background-image:url(https://i.ytimg.com/vi/ZGtz7lmhLe0/hqdefault.jpg);background-size:cover;background-position:center" data-youtube-id="ZGtz7lmhLe0">
-            <div class="ph" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>Vídeo em breve</div>
-        </div>
-        <p class="sub">A gente cuida da abertura, dos alvarás, das notas fiscais e da contabilidade. Você continua cuidando dos seus pacientes.</p>
+        <span class="lb">Para quem já tem CNPJ</span>
+        <h1>Você já tem CNPJ. Mas quem resolve tudo <em>ainda é você?</em></h1>
+        <div class="video" id="video" style="background-image:url(https://i.ytimg.com/vi/nWU3j4Y6jBE/hqdefault.jpg);background-size:cover;background-position:center" data-youtube-id="nWU3j4Y6jBE"></div>
+        <p class="sub">Assista ao vídeo e veja como organizar o consultório agora, sem esperar para contratar uma secretária.</p>
         <div class="trust">
-            <div><b>Grátis*</b>abertura do CNPJ</div>
+            <div><b>+5</b>anos cuidando de psicólogas</div>
             <div><b>+500</b>profissionais atendidas</div>
-            <div><b>100% online</b>em todo o Brasil</div>
+            <div><b>R$ 0</b>para migrar de contabilidade</div>
         </div>
-        <a class="btn wa" href="#" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Quero abrir meu CNPJ</a>
-    </div>
-</section>
-
-<section id="vantagem">
-    <div class="wrap">
-        <div class="tc">
-            <span class="lb">O que muda com o CNPJ</span>
-            <h2>Mais portas abertas e <em>menos imposto</em></h2>
-            <div class="gl"></div>
-        </div>
-        <div class="cn">
-            <div><b>Clínicas</b>que pedem nota fiscal</div>
-            <div><b>Empresas</b>que contratam psicólogas</div>
-            <div><b>Planos de saúde</b>que credenciam empresas</div>
-            <div><b>Plataformas</b>de atendimento</div>
-        </div>
-        <div class="conta">
-            <h3>Exemplo: consultório que recebe R$ 10.000 por mês</h3>
-            <dl>
-                <div><dt>Impostos por mês na pessoa física</dt><dd>R$ 1.674</dd></div>
-                <div><dt>Impostos por mês com CNPJ</dt><dd>R$ 908</dd></div>
-                <div class="d"><dt>Diferença em 1 ano</dt><dd>R$ 9.195</dd></div>
-            </dl>
-            <small>Regras de 2026, sem despesas no livro caixa e sem ISS na pessoa física. No CNPJ: Simples a 6% e INSS de 11% sobre pró-labore de 28%. Não inclui a mensalidade da assessoria. O seu caso pode ser diferente: a gente simula antes de abrir.</small>
-        </div>
+        <a class="btn wa" href="#" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Quero mais apoio no meu CNPJ</a>
     </div>
 </section>
 
 <section id="erros">
     <div class="wrap">
         <div class="tc">
-            <span class="lb">Antes de abrir</span>
-            <h2>4 erros que <em>custam caro</em> na abertura</h2>
+            <span class="lb">Parece que está tudo certo</span>
+            <h2>4 problemas de quem <em>já tem CNPJ</em></h2>
             <div class="gl"></div>
         </div>
         <div class="err">
-            <div><h3>Abrir como MEI</h3><p>Psicóloga não pode ser MEI, porque a profissão é regulamentada.</p><p>O caminho para quem atende sozinha costuma ser a sociedade unipessoal, sem precisar de sócio.</p></div>
-            <div><h3>Contratar contabilidade não especializada em psicologia</h3><p>Quem não conhece a área pode deixar passar pontos importantes, como a opção pelo Simples Nacional na hora da inscrição do CNPJ. Quem perde esse momento só pode pedir no próximo período de opção.</p><p>Nossa equipe é especializada em psicologia e faz a opção junto com a abertura.</p></div>
-            <div><h3>Não planejar o pró-labore</h3><p>Com pró-labore de 28% do faturamento, o imposto do Simples começa em 6%. Abaixo disso, começa em 15,5%.</p><p>A gente define e acompanha esse valor todo mês.</p></div>
-            <div><h3>Esquecer o CRP</h3><p>Empresa que tem a psicologia como atividade principal precisa ser registrada no Conselho Regional, além do seu registro pessoal.</p><p>A gente orienta você nesse registro.</p></div>
+            <div><span class="tagn">Problema 1</span><h3>Contabilidade genérica</h3><p>Ela atende o restaurante, a loja e você, tudo do mesmo jeito. A guia chega e ninguém explica se o imposto está certo nem se o seu pró-labore faz sentido.</p></div>
+            <div><span class="tagn">Problema 2</span><h3>Você emite as próprias notas</h3><p>Uma por uma, no tempo que poderia ser de atendimento, de estudo ou de descanso.</p></div>
+            <div><span class="tagn">Problema 3</span><h3>Ninguém cuida do seu caixa</h3><p>A sessão não paga passa despercebida, a cobrança não sai, e você não sabe quanto tem a receber nem quanto pode retirar.</p></div>
+            <div><span class="tagn">Problema 4</span><h3>Você paga por tudo separado</h3><p>Contabilidade, sistema e assessoria financeira: três contratos, três pagamentos, e nenhum deles enxerga o todo.</p></div>
         </div>
     </div>
 </section>
 
-<section id="passos">
+<section id="conta">
     <div class="wrap">
         <div class="tc">
-            <span class="lb">Passo a passo</span>
-            <h2>Do WhatsApp à <em>primeira nota fiscal</em></h2>
+            <span class="lb">Faça as contas</span>
+            <h2>Quanto custa <em>emitir as próprias notas?</em></h2>
             <div class="gl"></div>
         </div>
-        <div class="steps">
-            <div class="step"><div class="n">1</div><div><h3>Conversa e simulação</h3><p>A gente entende o seu faturamento, a sua cidade e os seus planos, e mostra com números como fica o seu imposto com CNPJ.</p><span class="who">Quem faz: Você e a Openn</span></div></div>
-            <div class="step"><div class="n">2</div><div><h3>Envio dos documentos</h3><p>Você manda os documentos e assina pela internet, sem sair do consultório.</p><span class="who vc">Quem faz: Você</span></div></div>
-            <div class="step"><div class="n">3</div><div><h3>Abertura da empresa</h3><p>Contrato social, inscrição no CNPJ, inscrição na prefeitura e opção pelo Simples Nacional.</p><span class="who">Quem faz: Openn</span></div></div>
-            <div class="step"><div class="n">4</div><div><h3>Alvarás e registro no CRP</h3><p>Emissão dos alvarás que a sua cidade exige e orientação para registrar a empresa no Conselho.</p><span class="who">Quem faz: Você e a Openn</span></div></div>
-            <div class="step"><div class="n">5</div><div><h3>Tudo funcionando</h3><p>Notas fiscais, pró-labore, guias de impostos e contabilidade em dia, todo mês. E o +Clin configurado para o consultório.</p><span class="who">Quem faz: Openn</span></div></div>
+        <div class="calc">
+            <div class="fs">
+                <div><label for="c-p">Pacientes por semana <output id="o-p" for="c-p">25</output></label><input type="range" id="c-p" min="5" max="50" step="1" value="25"></div>
+                <div><label for="c-v">Valor da sessão <output id="o-v" for="c-v">R$ 200</output></label><input type="range" id="c-v" min="80" max="500" step="10" value="200"></div>
+                <div class="tm"><label for="c-m">Tempo por nota <output id="o-m" for="c-m">2 minutos</output></label><input type="range" id="c-m" min="1" max="5" step="0.5" value="2" aria-describedby="d-m"><p id="d-m">Preencher, conferir, emitir, arquivar, enviar para o cliente e enviar para a contabilidade.</p></div>
+            </div>
+            <dl aria-live="polite">
+                <div><dt>Notas por mês</dt><dd id="r-n">100</dd></div>
+                <div><dt>Horas por ano só com notas</dt><dd id="r-h">40 h</dd></div>
+                <div class="d"><dt>Quanto vale esse tempo por ano</dt><dd id="r-t">R$ 8.000</dd></div>
+            </dl>
+            <small>Estimativa: uma nota por sessão, 4 semanas por mês e sessões de 1 hora.</small>
         </div>
-        <div class="docs">
-            <h3>O que você separa</h3>
+        <div class="app">Um aplicativo ajuda, mas quem emite a nota continua sendo você.<b>Na Openn, quem emite é o nosso time.</b></div>
+    </div>
+</section>
+
+<section id="virada">
+    <div class="wrap">
+        <div class="tc">
+            <span class="lb">Tudo em um só lugar</span>
+            <h2>Como fica <em>com a Openn</em></h2>
+            <div class="gl"></div>
+        </div>
+        <div class="duo">
+            <div class="ps no">
+                <div class="tag">Hoje</div>
+                <div class="val">Tudo com você</div>
+                <ul>
+                    <li>Resposta pronta, ou nenhuma resposta</li>
+                    <li>Você gastando horas preciosas emitindo notas fiscais</li>
+                    <li>Caixa conferido quando sobra tempo</li>
+                    <li>Vários serviços distintos contratados (contabilidade, sistema da clínica, sistema emissor de NF)</li>
+                </ul>
+                <div class="res">Quem junta as informações, no fim, é você.</div>
+            </div>
+            <div class="ps ok">
+                <div class="tag">Com a Openn</div>
+                <div class="val">Um time com você</div>
+                <ul>
+                    <li>Contabilidade especializada em psicologia</li>
+                    <li>Notas fiscais emitidas pela gente, sem limite</li>
+                    <li>Conciliação feita: quem pagou, quem falta e quanto sobrou</li>
+                    <li>Uma só mensalidade, com o +Clin incluído</li>
+                </ul>
+                <div class="res">Você fala com quem entende a rotina de um consultório.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="secretaria">
+    <div class="wrap">
+        <div class="sec">
+            <h2>“Só vou me organizar quando tiver <em>uma secretária</em>”</h2>
+            <p>Contratar envolve salário, encargos e treinamento. E, mesmo assim, a contabilidade e a gestão do caixa continuariam dependendo de você.</p>
+            <p class="big">Você não precisa crescer primeiro para se organizar. Você se organiza agora, para poder crescer.</p>
+        </div>
+    </div>
+</section>
+
+<section id="relatos">
+    <div class="wrap">
+        <div class="tc">
+            <span class="lb">Quem já está com a gente</span>
+            <h2>O que dizem <em>nossos clientes</em></h2>
+            <div class="gl"></div>
+        </div>
+        <div class="rel">
+            <figure><blockquote>Desde que encontrei a Openn fico muito mais tranquila em relação à organização e ao crescimento do meu consultório. Sei que vocês cuidam de todos os detalhes e já me enviam prontinhas as guias para o pagamento dos impostos. O que mais gosto é a disponibilidade da equipe para tirar qualquer dúvida que apareça (mesmo as repetidas, que já tirei algumas vezes) e para atender às minhas solicitações em caso de alguma necessidade.</blockquote><figcaption><b>Taís Ramos</b>CRP 04/52187 · Belo Horizonte - MG</figcaption></figure>
+            <figure><blockquote>Eu já tinha contador, mas sem todo o serviço que a Openn oferece. Hoje tenho contabilidade, gestão financeira e alguém que conversa comigo sobre as decisões do consultório, além de cuidar de notas e questões burocráticas. É bem mais que um serviço contábil.</blockquote><figcaption><b>Jorge Luis</b>CRP 12/42456 · Balneário Camboriú - SC</figcaption></figure>
+            <figure><blockquote>Antes eu passava o fim do mês emitindo nota e sempre tinha alguma para cancelar ou ajustar. Com a Openn, mudei meu CNPJ sem dor de cabeça, e hoje a equipe emite todas as minhas notas e me ajuda a deixar meu consultório 100% organizado. Pago menos imposto e voltei a ter tempo para o que importa.</blockquote><figcaption><b>Juliana Pacheco</b>CRP 06/43242 · São Paulo - SP</figcaption></figure>
+        </div>
+        <div class="fit">
+            <h3>A Openn é para você se:</h3>
             <ul>
-                <li>Documento com foto e CPF</li>
-                <li>Carteira do CRP</li>
-                <li>Comprovante de residência</li>
-                <li>Endereço onde a empresa vai funcionar</li>
-                <li>Acesso à sua conta gov.br</li>
-                <li>Certidão de casamento, se for casada</li>
+                <li>Você já tem CNPJ, mas não tem com quem conversar sobre o seu consultório</li>
+                <li>Emite as próprias notas e quer esse tempo de volta</li>
+                <li>Não sabe com certeza quanto tem a receber ou quanto pode retirar</li>
+                <li>Quer saber se o seu pró-labore e o seu imposto estão certos</li>
+                <li>Está cansada de pagar por vários serviços que não conversam entre si</li>
             </ul>
-            <small>A lista pode variar conforme a prefeitura e o seu CRP. A gente confirma a sua antes de começar.</small>
         </div>
     </div>
 </section>
@@ -339,46 +439,103 @@
     <div class="wrap">
         <div class="tc">
             <span class="lb">Uma só equipe, uma só mensalidade</span>
-            <h2>Psicologia com <em>CNPJ estruturado</em></h2>
+            <h2>Contabilidade, financeiro e <em>+Clin</em></h2>
             <div class="gl"></div>
-            <p class="sub">Num só lugar, o sistema do consultório, o contador e o financeiro, com uma equipe especializada em psicologia.</p>
+            <p class="sub">Menos planilha, menos sistemas, menos coisa para juntar e lembrar.</p>
         </div>
-        <div class="one"><div class="pl main">
-            <span class="badge">Abertura grátis*</span>
+        <div class="feat">
+            <div class="ft"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg><b>Agenda</b>e atendimentos</div>
+            <div class="ft"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 3.1a4 4 0 0 1 0 7.8M21 21v-2a4 4 0 0 0-3-3.9"/></svg><b>Pacientes</b>cadastro completo</div>
+            <div class="ft"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg><b>Recebimentos</b>controle financeiro</div>
+            <div class="ft"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M9 13h6M9 17h4"/></svg><b>Prontuários</b>num só lugar</div>
+        </div>
+        <div class="one full"><div class="pl main">
+            <span class="badge">Mais vendido</span>
+            <h3>Psicologia com CNPJ estruturado</h3>
+            <p class="pd">Para psicólogas com CNPJ ou que precisam emitir NFs para empresas e economizar até 50% em impostos.</p>
             <div class="preco">
-                <div class="pr"><small>Planos a partir de</small>R$ 189<small class="m">/mês</small></div>
-                <div class="inc"><b>Com sistema +Clin</b>já incluído na mensalidade</div>
+                <div class="inc" style="flex:1"><b>Com sistema +Clin</b>já incluído na mensalidade</div>
             </div>
-            <h3>O que está incluído</h3>
-            <ul style="margin-top:1rem">
-                <li><span><b style="font-weight:700">Sistema +Clin</b>, com agenda e cadastros</span></li>
-                <li>Abertura do CNPJ* e emissão de alvarás</li>
-                <li>Emissão de notas fiscais**</li>
-                <li>Contabilidade completa e apuração de impostos</li>
-                <li>Emissão das guias de impostos</li>
-                <li>Gestão de pró-labore e Fator R</li>
-                <li>Conciliação financeira e apuração de despesas</li>
+            <ul>
+                <li><b style="font-weight:700">Migração de contabilidade gratuita</b></li>
+                <li>Abertura de CNPJ Grátis*</li>
+                <li>Emissão de Alvarás</li>
+                <li>Emissão ilimitada de Nota Fiscal</li>
+                <li>Conciliação Financeira</li>
+                <li>Apuração Fiscal</li>
+                <li>Emissão de Guias de Impostos</li>
+                <li>Gestão de Pró-Labore e Fator R</li>
+                <li>Contabilidade Completa</li>
+                <li>Sistema +Clin</li>
+                <li>Gestão de Cadastros e Agenda</li>
+                <li>Apuração de Despesas</li>
+                <li>Livro Depois da Escuta — Boas práticas de gestão financeira para o consultório</li>
             </ul>
-            <a class="btn wa" href="#" target="_blank" rel="noopener">Quero abrir meu CNPJ</a>
-            <p class="ast">*Abertura grátis ao contratar o plano Psicologia com CNPJ estruturado.<br>**Emissão de notas limitada ou ilimitada, conforme o plano contratado.</p>
+            <p class="pd" style="margin-top:1.2rem">Na prática, você tem num só lugar o sistema do consultório, o contador, o financeiro e o planejamento do seu dinheiro, com uma equipe especializada em profissionais de psicologia.</p>
+            <a class="btn wa" href="#" target="_blank" rel="noopener">Quero meu CNPJ com o melhor suporte</a>
+            <p class="ast">*Abertura grátis ao contratar o plano Psicologia com CNPJ estruturado.</p>
         </div></div>
     </div>
 </section>
 
-<section id="duvidas">
+<section id="sobra">
+    <div class="wrap">
+        <div class="tc">
+            <span class="lb">Com a casa em ordem</span>
+            <h2>O que fazer com o <em>dinheiro que sobra?</em></h2>
+            <div class="gl"></div>
+            <p class="sub">Quem trabalha por conta própria precisa construir a própria segurança. Na Openn, você encontra um time que acompanha você também nessa etapa.</p>
+        </div>
+        <div class="tri">
+            <div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><b>Seguros</b>Para proteger você e a sua renda se um imprevisto afastar você do consultório.</div>
+            <div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>Aposentadoria</b>Para planejar o futuro com calma, sem depender só do INSS.</div>
+            <div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><b>Investimentos</b>Para o seu dinheiro também trabalhar por você.</div>
+        </div>
+        <div class="trilha">
+            <h3>Consultoria financeira: a trilha que fazemos com você</h3>
+            <ol>
+                <li><div class="n" aria-hidden="true">1</div><div><b>1ª reunião</b>Orçamento profissional e doméstico<p class="q">Como estou e quanto sobra no final do ano?</p></div></li>
+                <li><div class="n" aria-hidden="true">2</div><div><b>2ª reunião</b>Ajuste orçamentário e diretrizes patrimoniais<p class="q">Onde posso melhorar minhas finanças e como estruturar a reserva de emergência?</p></div></li>
+                <li><div class="n" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.500-4.500L3 9"/><path d="M3 4v5h5"/><path d="M4 13a8 8 0 0 0 14.500 4.500L21 15"/><path d="M21 20v-5h-5"/></svg></div><div><b>Reuniões de acompanhamento</b>Seguros, investimentos e aposentadoria<p class="q">Quais proteções devo ter e como ter a melhor estrutura para a construção patrimonial?</p><span class="who">Semestral</span></div></li>
+            </ol>
+        </div>
+        <p class="disc">Conteúdo informativo. Não é recomendação de investimento.</p>
+    </div>
+</section>
+
+<section id="passos">
+    <div class="wrap">
+        <div class="tc">
+            <span class="lb">É mais simples do que parece</span>
+            <h2>Migração <em>gratuita</em>, em 4 passos</h2>
+            <div class="gl"></div>
+            <p class="sub">Você não paga nada para trazer o seu CNPJ para a Openn.</p>
+        </div>
+        <div class="steps">
+            <div class="step"><div class="n">1</div><div><h3>Conversa com um especialista</h3><p>Você conta como está hoje: contabilidade, notas, caixa e o que mais incomoda.</p></div></div>
+            <div class="step"><div class="n">2</div><div><h3>Contato com o contador atual</h3><p>Se você preferir, a gente fala direto com ele e pede os documentos. Ou você pede, com a nossa orientação.</p></div></div>
+            <div class="step"><div class="n">3</div><div><h3>Transição online</h3><p>Em poucos dias, o seu CNPJ passa para a nossa equipe, com orientação em cada etapa.</p></div></div>
+            <div class="step"><div class="n">4</div><div><h3>Consultório funcionando</h3><p>Você continua atendendo normalmente, agora com o +Clin e o nosso time cuidando da operação.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section id="duvidas" style="padding-top:0">
     <div class="wrap">
         <div class="tc">
             <span class="lb">Dúvidas comuns</span>
-            <h2>Antes de abrir, <em>é normal perguntar</em></h2>
+            <h2>Antes de <em>trocar</em></h2>
             <div class="gl"></div>
         </div>
         <div class="faq">
-            <details><summary>Preciso de um sócio?</summary><p>Não. Quem atende sozinha pode abrir uma sociedade unipessoal, com um único dono.</p></details>
-            <details><summary>Preciso ter um consultório físico?</summary><p>Não necessariamente. Quem atende online também pode abrir CNPJ, mas a empresa precisa de um endereço, e as regras mudam de cidade para cidade. A gente verifica a sua antes de abrir.</p></details>
-            <details><summary>Posso continuar atendendo pacientes particulares?</summary><p>Pode. Os atendimentos passam a ser recebidos pela empresa, com nota fiscal no lugar do recibo da pessoa física.</p></details>
-            <details><summary>O “CNPJ técnico” da Receita já serve?</summary><p>Não. Esse cadastro identifica a pessoa física para os novos tributos (CBS e IBS), mas não cria uma empresa. Você continua na tributação de pessoa física.</p></details>
-            <details><summary>E se eu tiver carnê-leão atrasado?</summary><p>Conte para a gente na primeira conversa. As pendências da pessoa física não somem com o CNPJ, e o melhor é montar um plano para as duas coisas.</p></details>
-            <details><summary>Ainda vou declarar Imposto de Renda?</summary><p>Sim. A empresa tem as obrigações dela, e você continua fazendo a sua declaração anual, agora com o pró-labore e os lucros recebidos da empresa.</p></details>
+            <details><summary>Quanto custa migrar para a Openn?</summary><p>Nada. A migração da contabilidade é gratuita, e a gente acompanha você em cada etapa.</p></details>
+            <details><summary>Preciso falar com o meu contador?</summary><p>Só se quiser. A gente pode falar direto com ele para pedir os documentos e combinar a transferência.</p></details>
+            <details><summary>E o certificado digital?</summary><p>Se você já tem um certificado válido, normalmente dá para continuar com ele. Se não tem, a gente emite para você. Conte na primeira conversa como está o seu.</p></details>
+            <details><summary>O meu CNPJ muda?</summary><p>Não. O CNPJ, o nome da empresa e as notas já emitidas continuam os mesmos. Muda só quem cuida da contabilidade.</p></details>
+            <details><summary>Saio do Simples Nacional se trocar de contador?</summary><p>Não. A troca de contabilidade, por si só, não muda o regime de tributação da empresa.</p></details>
+            <details><summary>Vou parar de atender durante a troca?</summary><p>Não. A transição é online e o seu consultório continua atendendo normalmente.</p></details>
+            <details><summary>Tenho guias ou declarações atrasadas. Posso trocar mesmo assim?</summary><p>Pode. Conte para a gente na primeira conversa, para levantarmos o que está pendente e montarmos um plano para regularizar.</p></details>
+            <details><summary>Já uso outro sistema. Preciso do +Clin?</summary><p>O +Clin já vem na mensalidade e é a partir dele que o seu consultório fica num só lugar. Conte qual sistema você usa hoje e a gente avalia a mudança com você.</p></details>
         </div>
     </div>
 </section>
@@ -386,18 +543,18 @@
 <section id="fim">
     <div class="wrap">
         <div class="close" style="margin-top:0">
-            <p class="t">Você já decidiu.<br><em>Agora deixa a burocracia com a gente.</em></p>
+            <p class="t">Pare de cuidar de tudo por conta própria.<br><em>A gente cuida da burocracia, você cuida dos pacientes.</em></p>
             <a class="btn wa" href="#" target="_blank" rel="noopener">Falar com um especialista</a>
         </div>
     </div>
 </section>
 
-<footer>Openn Psi · <a href="politica-de-privacidade.html">Política de Privacidade</a></footer>
+<footer>Openn Psi · <a href="/politica-de-privacidade">Política de Privacidade</a></footer>
 
 <a class="wa-float wa" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg></a>
 
 <script>
-    var WA = 'https://wa.me/5562996550808?text=' + encodeURIComponent('Olá! Vim pela página da Openn e quero abrir o meu CNPJ com um especialista.');
+    var WA = 'https://wa.me/5562996550808?text=' + encodeURIComponent('Olá! Vim pela página da Openn. Já tenho CNPJ e quero falar com um especialista.');
     document.querySelectorAll('a.wa').forEach(function (a) { a.href = WA; });
     var SEM_LEGENDA = { rel: 0, playsinline: 1, iv_load_policy: 3, autoplay: 1 };
     function semLegenda(p) { try { p.unloadModule('captions'); p.unloadModule('cc'); } catch (e) {} }
@@ -445,7 +602,7 @@
                 playerVars: Object.assign({ mute: comSom ? 0 : 1 }, SEM_LEGENDA),
                 events: {
                     onReady: function (e) {
-                        e.target.getIframe().title = 'Vídeo: como abrir o seu CNPJ com a Openn';
+                        e.target.getIframe().title = 'Vídeo: já tenho CNPJ, e agora?';
                         semLegenda(player);
                         if (!comSom) { comecarMudo(); tick(); return; }
                         player.unMute(); player.setVolume(100); player.playVideo();
@@ -464,6 +621,18 @@
         };
         var s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
     }
+
+    /* Calculadora do tempo gasto com notas */
+    (function () {
+        var $ = function (i) { return document.getElementById(i); }, f = function (n) { return Math.round(n).toLocaleString('pt-BR'); };
+        function calc() {
+            var p = +$('c-p').value, v = +$('c-v').value, m = +$('c-m').value, n = p * 4, h = n * 12 * m / 60;
+            $('o-p').textContent = p; $('o-v').textContent = 'R$ ' + f(v);
+            $('o-m').textContent = m.toLocaleString('pt-BR') + (m < 2 ? ' minuto' : ' minutos');
+            $('r-n').textContent = f(n); $('r-h').textContent = f(h) + ' h'; $('r-t').textContent = 'R$ ' + f(h * v);
+        }
+        $('c-p').addEventListener('input', calc); $('c-v').addEventListener('input', calc); $('c-m').addEventListener('input', calc); calc();
+    })();
 </script>
 </body>
 </html>

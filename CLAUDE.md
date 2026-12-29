@@ -10,21 +10,35 @@ A responsável não é da área técnica: explique em português simples e diret
 - Nunca invente depoimentos, números, registros no CRP ou preços. Na dúvida, pergunte.
 - Se o deploy falhar por tempo esgotado no SSH, rode a ação de novo.
 
-## Páginas
-| Endereço | Arquivo | Para quem |
-|---|---|---|
-| / | index.html | Todos. Tem a trilha "Onde você está na jornada?" |
-| /clininiciante | clininiciante.html | Está começando a atender |
-| /clinestrutura | clinestrutura.html | Já faz o carnê-leão e quer fazer certo |
-| /abrircnpj | abrircnpj.html | Quer abrir o CNPJ |
-| /tenhocnpj | tenhocnpj.html | Já tem CNPJ |
-| /simulacao | simulacao.html | Simulador pessoa física x CNPJ |
-| /diagnostico | diagnostico.html | Check-up da clínica |
-| /termo-de-servico | termo-de-servico.html | Contrato, em imagens (images/termo) |
-| /politica-de-privacidade | politica-de-privacidade.html | |
+## Organização
+```
+index.html                      Home, com a trilha "Onde você está na jornada?"
+jornada/
+  1-clininiciante/              Está começando a atender
+  2-clinestrutura/              Já faz o carnê-leão e quer fazer certo
+  3-abrircnpj/                  Quer abrir o CNPJ
+  4-tenhocnpj/                  Já tem CNPJ
+ferramentas/
+  simulacao/                    Simulador pessoa física x CNPJ
+  diagnostico/                  Check-up da clínica
+institucional/
+  termo-de-servico/             Contrato, em imagens
+  politica-de-privacidade/
+images/                         Logo (usado por todos)
+  home/                         Fotos do topo da home (originais/ guarda os PNG grandes)
+  termo/                        Páginas do contrato
+  arquivo/                      Fotos que não estão em uso
+fonts/                          Montserrat (usada por todos)
+.htaccess                       Liga cada endereço à sua pasta
+```
+Cada subsite é um único `index.html`, com estilo e código dentro dele.
 
-O `.htaccess` tira o `.html` dos endereços, redireciona variações e define cache.
-As páginas da jornada e o termo têm `noindex`: são enviados por link.
+**Os endereços não mostram as pastas.** `/clininiciante` abre `jornada/1-clininiciante/index.html`, e a versão com `.html` também funciona, porque é usada em anúncios e mensagens já enviadas. Não quebre esses endereços.
+
+- Imagens, fontes e links internos começam com `/` (ex.: `/images/openn-logo.webp`, `/simulacao`).
+- Para criar um subsite: crie a pasta, coloque o `index.html` e acrescente uma linha em "Endereço oficial" no `.htaccess`.
+- Para testar, use um servidor local que leia `.htaccess` (Apache). Abrir o arquivo direto não carrega imagens nem fonte.
+- As páginas da jornada e o termo têm `noindex`: são enviados por link.
 
 ## Visual
 - Fonte Montserrat, em `fonts/montserrat.woff2` (não usar Google Fonts).
@@ -40,7 +54,7 @@ As páginas da jornada e o termo têm `noindex`: são enviados por link.
 
 ## Contatos e medição
 - WhatsApp 62 99655-0808. Cada página envia uma mensagem própria, para saber de onde a pessoa veio.
-- Pixel da Meta 2222682934934968 na home. Não remova.
+- Pixel da Meta 2222682934934968 na home, no simulador e no check-up. Não remova. As páginas da jornada ainda não têm.
 
 ## Regras de imposto usadas nos exemplos (2026)
 - IRPF mensal com o redutor da Lei 15.270/2025: zero até R$ 5.000, redução até R$ 7.350.
