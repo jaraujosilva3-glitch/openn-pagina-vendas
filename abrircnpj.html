@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abrir CNPJ — Openn Psi</title>
+    <meta name="description" content="Abertura de CNPJ para psicólogas com a Openn: empresa certa, Simples Nacional, alvará e nota fiscal, com equipe especializada em psicologia.">
+    <meta name="robots" content="noindex">
+    <link rel="preload" href="fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+    <style>
+        @font-face { font-family: 'Montserrat'; font-weight: 300; font-style: normal; font-display: swap; src: url(fonts/montserrat.woff2) format('woff2'); }
+        @font-face { font-family: 'Montserrat'; font-weight: 400; font-style: normal; font-display: swap; src: url(fonts/montserrat.woff2) format('woff2'); }
+        @font-face { font-family: 'Montserrat'; font-weight: 700; font-style: normal; font-display: swap; src: url(fonts/montserrat.woff2) format('woff2'); }
+        @font-face { font-family: 'Montserrat'; font-weight: 800; font-style: normal; font-display: swap; src: url(fonts/montserrat.woff2) format('woff2'); }
+    </style>
+    <link rel="preconnect" href="https://www.youtube.com">
+    <link rel="preconnect" href="https://www.youtube-nocookie.com">
+    <link rel="preconnect" href="https://i.ytimg.com">
+    <style>
+        :root { --gold: rgb(213,171,57); --gold-d: rgb(176,135,25); --gold-light: rgba(213,171,57,0.10); --gold-border: rgba(213,171,57,0.28); --petrol: rgb(1,91,127); --petrol-light: rgba(1,91,127,0.07); --gray: rgb(64,64,64); --dark: #06151d; --dark-2: #0a1f2e; --off: #fafaf8; }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { overflow-x: hidden; scroll-behavior: smooth; }
+        body { font-family: 'Montserrat', sans-serif; font-weight: 300; color: var(--gray); background: var(--off); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+        img { max-width: 100%; }
+        .wrap { max-width: 980px; margin: 0 auto; padding: 0 1.25rem; }
+        .lb { display: inline-block; background: var(--gold-light); color: var(--gold); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; padding: 0.45rem 1.2rem; border: 1px solid var(--gold-border); border-radius: 999px; margin-bottom: 1rem; }
+        h1, h2 { font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.18; }
+        h2 { font-size: clamp(1.35rem, 3.6vw, 1.9rem); color: var(--petrol); }
+        h2 em, h1 em { font-style: normal; color: var(--gold); }
+        .gl { width: 56px; height: 3px; background: var(--gold); margin: 0.9rem auto 0; }
+        .tc { text-align: center; }
+        .sub { max-width: 640px; margin: 1rem auto 0; font-size: 0.98rem; }
+        section { padding: 3.5rem 0; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 52px; padding: 0.9rem 1.9rem; border-radius: 999px; background: var(--gold); color: var(--dark); font-weight: 800; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(213,171,57,0.35); }
+        .btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+        .btn svg { width: 20px; height: 20px; }
+
+        /* Header + hero */
+        .hd { background: var(--dark); }
+        .hd .wrap { display: flex; align-items: center; justify-content: center; padding-top: 1.3rem; padding-bottom: 1.3rem; }
+        .hd img { height: 56px; width: auto; filter: brightness(0) invert(1); }
+        .hero { background: var(--dark); padding: 1.5rem 0 4rem; color: #fff; text-align: center; }
+        .hero h1 { font-size: clamp(1.6rem, 5vw, 2.6rem); color: #fff; max-width: 820px; margin: 0 auto; }
+        .hero .sub { color: rgba(255,255,255,0.75); }
+        .video { position: relative; max-width: 860px; margin: 2rem auto 0; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: var(--dark-2); border: 1px solid rgba(213,171,57,0.25); box-shadow: 0 20px 60px rgba(0,0,0,0.45); }
+        .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+        .video .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: rgba(255,255,255,0.12); pointer-events: none; z-index: 2; }
+        .video .bar i { display: block; height: 100%; width: 0; background: var(--gold); transition: width .25s linear; }
+        .video .snd { position: absolute; left: 50%; bottom: 1.4rem; transform: translateX(-50%); z-index: 3; display: inline-flex; align-items: center; gap: 0.5rem; background: var(--gold); color: var(--dark); border: 0; border-radius: 999px; padding: 0.7rem 1.3rem; font-family: inherit; font-weight: 800; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; white-space: nowrap; box-shadow: 0 6px 20px rgba(0,0,0,0.35); animation: pulse 1.8s ease-in-out infinite; }
+        .video .snd[hidden], .video .tap[hidden] { display: none; }
+        .video .tap { position: absolute; inset: 0; z-index: 2; cursor: pointer; }
+        .video .snd svg { width: 18px; height: 18px; }
+        .video .snd:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+        @keyframes pulse { 50% { transform: translateX(-50%) scale(1.06); } }
+        @media (prefers-reduced-motion: reduce) { .video .snd { animation: none; } }
+        .video .ph { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.9rem; color: rgba(255,255,255,0.6); font-size: 0.85rem; }
+        .video .ph span { width: 76px; height: 76px; border-radius: 50%; background: var(--gold); display: flex; align-items: center; justify-content: center; }
+        .video .ph svg { width: 30px; height: 30px; margin-left: 5px; color: var(--dark); }
+        .video button.ph { width: 100%; border: 0; background: transparent; font-family: inherit; cursor: pointer; }
+        .video button.ph:hover span { transform: scale(1.08); }
+        .video button.ph span { transition: transform .2s; }
+        .video button.ph:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+        .v2 { margin-top: 3.5rem; }
+        .trust { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.6rem 2rem; margin-top: 1.6rem; font-size: 0.82rem; color: rgba(255,255,255,0.7); }
+        .trust b { color: var(--gold); font-weight: 800; font-size: 1.05rem; margin-right: 0.3rem; }
+        .hero .btn { margin-top: 1.8rem; }
+
+        /* Duas psicólogas */
+        .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 2.2rem; }
+        .ps { background: #fff; border-radius: 18px; padding: 1.75rem 1.5rem; border: 1px solid rgba(1,91,127,0.1); box-shadow: 0 4px 20px rgba(1,91,127,0.06); }
+        .ps .tag { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+        .ps .val { font-size: 1.6rem; font-weight: 800; color: var(--dark); margin: 0.4rem 0 0.8rem; }
+        .ps p { font-size: 0.9rem; }
+        .ps.ok { border-top: 4px solid var(--petrol); }
+        .ps.ok .tag { color: var(--petrol); }
+        .ps.no { border-top: 4px solid #c0392b; }
+        .ps.no .tag { color: #a5281b; }
+        .ps .res { margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed rgba(64,64,64,0.2); font-weight: 700; font-size: 0.88rem; }
+        .ps.ok .res { color: var(--petrol); }
+        .ps.no .res { color: #a5281b; }
+        .alert { margin-top: 1.5rem; background: var(--dark); color: rgba(255,255,255,0.85); border-radius: 18px; padding: 1.6rem 1.5rem; display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; align-items: center; }
+        .alert .big { font-size: clamp(2.2rem, 7vw, 3.2rem); font-weight: 800; color: var(--gold); line-height: 1; }
+        .alert p { font-size: 0.9rem; }
+        .alert small { display: block; margin-top: 0.4rem; font-size: 0.7rem; color: rgba(255,255,255,0.5); }
+
+        /* Escada */
+        #escada { background: #fff; }
+        .stairs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; align-items: end; margin-top: 2.4rem; }
+        .st { border-radius: 14px 14px 0 0; padding: 1rem 0.9rem; background: var(--petrol-light); border: 1px solid rgba(1,91,127,0.12); color: var(--petrol); font-weight: 700; font-size: 0.85rem; display: flex; flex-direction: column; justify-content: flex-end; }
+        .st small { font-weight: 800; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.7; }
+        .st:nth-child(1) { height: 110px; } .st:nth-child(2) { height: 150px; } .st:nth-child(3) { height: 190px; } .st:nth-child(4) { height: 230px; }
+        .st.on { background: var(--gold); border-color: var(--gold); color: var(--dark); position: relative; }
+        .st.on::before { content: "Você está aqui"; position: absolute; top: -2rem; left: 0; right: 0; text-align: center; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-d); }
+        .stairs-note { max-width: 640px; margin: 1.6rem auto 0; text-align: center; font-size: 0.95rem; }
+        .stairs-note b { color: var(--petrol); font-weight: 700; }
+
+        /* Passos */
+        .steps { display: grid; gap: 1rem; margin-top: 2.2rem; }
+        .step { display: grid; grid-template-columns: 64px 1fr; gap: 1.1rem; background: #fff; border-radius: 18px; padding: 1.4rem 1.4rem; border: 1px solid rgba(1,91,127,0.1); box-shadow: 0 4px 20px rgba(1,91,127,0.05); }
+        .step .n { width: 64px; height: 64px; border-radius: 16px; background: var(--dark); color: var(--gold); font-weight: 800; font-size: 1.5rem; display: flex; align-items: center; justify-content: center; }
+        .step h3 { font-size: 1.02rem; font-weight: 800; color: var(--petrol); margin-bottom: 0.3rem; }
+        .step p { font-size: 0.9rem; }
+        .result { margin-top: 1.5rem; text-align: center; background: var(--gold-light); border: 1px solid var(--gold-border); border-radius: 18px; padding: 1.4rem 1.25rem; font-size: 0.98rem; color: var(--dark); }
+        .result b { font-weight: 800; }
+
+        /* +Clin */
+        #clin { background: var(--dark); color: rgba(255,255,255,0.8); }
+        #clin h2 { color: #fff; }
+        .feat { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.9rem; margin-top: 2rem; }
+        .ft { background: rgba(255,255,255,0.04); border: 1px solid rgba(213,171,57,0.2); border-radius: 16px; padding: 1.2rem 1rem; text-align: center; font-size: 0.85rem; }
+        .ft svg { width: 30px; height: 30px; color: var(--gold); margin-bottom: 0.5rem; }
+        .ft b { display: block; color: #fff; font-weight: 700; margin-bottom: 0.2rem; }
+        .plans { display: grid; grid-template-columns: 1fr 1.15fr; gap: 1.25rem; margin-top: 2.4rem; align-items: stretch; }
+        .pl { border-radius: 20px; padding: 1.8rem 1.6rem; display: flex; flex-direction: column; }
+        .pl.free { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); }
+        .pl.main { background: #fff; color: var(--gray); border: 2px solid var(--gold); position: relative; }
+        .pl .badge { position: absolute; top: -0.85rem; left: 50%; transform: translateX(-50%); background: var(--gold); color: var(--dark); font-size: 0.66rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.35rem 1rem; border-radius: 999px; white-space: nowrap; }
+        .pl h3 { font-size: 1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
+        .pl.free h3 { color: #fff; }
+        .pl.main h3 { color: var(--petrol); }
+        .pl .pr { font-size: 2.3rem; font-weight: 800; line-height: 1.1; margin: 0.6rem 0 1rem; }
+        .pl.free .pr { color: #fff; }
+        .pl.main .pr { color: var(--dark); }
+        .pl .pr small { font-size: 0.85rem; font-weight: 400; }
+        .pl ul { list-style: none; display: grid; gap: 0.55rem; font-size: 0.88rem; flex: 1; align-content: start; }
+        .pl li { display: flex; gap: 0.55rem; }
+        .pl li::before { content: "✓"; font-weight: 800; color: var(--gold); flex-shrink: 0; }
+        .pl.main li::before { color: var(--gold-d); }
+        .pl .btn { margin-top: 1.5rem; width: 100%; }
+
+        /* Fechamento */
+        #fim .check { max-width: 640px; margin: 2rem auto 0; display: grid; gap: 0.7rem; }
+        #fim .check div { display: flex; gap: 0.8rem; align-items: center; background: #fff; border-radius: 14px; padding: 0.9rem 1.1rem; border: 1px solid rgba(1,91,127,0.1); font-size: 0.92rem; }
+        #fim .check span { width: 28px; height: 28px; border-radius: 50%; background: var(--petrol); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.8rem; flex-shrink: 0; }
+        .close { margin-top: 2.4rem; text-align: center; background: var(--dark); border-radius: 22px; padding: 2.4rem 1.5rem; color: rgba(255,255,255,0.8); }
+        .close p.t { font-size: clamp(1.2rem, 3.4vw, 1.6rem); font-weight: 800; color: #fff; line-height: 1.3; }
+        .close p.t em { font-style: normal; color: var(--gold); }
+        .close .btn { margin-top: 1.5rem; }
+        footer { text-align: center; font-size: 0.72rem; color: rgba(64,64,64,0.7); padding: 0 1.25rem 2.5rem; }
+        footer a { color: var(--petrol); font-weight: 700; text-decoration: none; }
+        .wa-float { position: fixed; right: 18px; bottom: 18px; width: 58px; height: 58px; border-radius: 50%; background: #25d366; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(0,0,0,0.25); z-index: 10; }
+        .wa-float svg { width: 30px; height: 30px; color: #fff; }
+
+        @media (max-width: 720px) {
+            section { padding: 2.75rem 0; }
+            .duo, .plans { grid-template-columns: 1fr; }
+            .feat { grid-template-columns: 1fr 1fr; }
+            .alert { grid-template-columns: 1fr; text-align: center; }
+            .stairs { gap: 0.4rem; }
+            .st { font-size: 0.72rem; padding: 0.7rem 0.5rem; }
+            .st small { font-size: 0.58rem; letter-spacing: 0.06em; }
+            .st:nth-child(1) { height: 90px; } .st:nth-child(2) { height: 120px; } .st:nth-child(3) { height: 150px; } .st:nth-child(4) { height: 180px; }
+            .step { grid-template-columns: 48px 1fr; padding: 1.15rem; gap: 0.9rem; }
+            .step .n { width: 48px; height: 48px; font-size: 1.2rem; border-radius: 12px; }
+            .pl.main { margin-top: 0.8rem; }
+            .hd img { height: 46px; }
+            .video .snd { font-size: 0.68rem; padding: 0.55rem 1rem; bottom: 1rem; }
+            .st.on::before { content: "Você aqui"; top: -1.6rem; font-size: 0.6rem; white-space: nowrap; letter-spacing: 0.06em; }
+        }
+        /* Topo compacto: o vídeo é o destaque */
+        .hd .wrap { padding-top: 0.7rem; padding-bottom: 0.4rem; }
+        .hd img { height: 44px; }
+        .hero { padding-top: 0.4rem; }
+        .hero .lb { margin-bottom: 0.6rem; padding: 0.3rem 1rem; font-size: 0.64rem; }
+        .hero h1 { font-size: clamp(1.2rem, 2.7vw, 1.9rem); max-width: 860px; }
+        #video { max-width: min(960px, calc((100vh - 235px) * 16 / 9)); min-width: min(100%, 640px); margin-top: 1rem; }
+        @media (max-width: 720px) {
+            .hd .wrap { padding-top: 0.5rem; padding-bottom: 0.2rem; }
+            .hd img { height: 32px; }
+            .hero { padding-top: 0.6rem; }
+            .hero h1 { font-size: min(1.2rem, 4.7vw); margin: 0 -0.8rem; text-wrap: balance; }
+            .hero .wrap { display: flex; flex-direction: column; align-items: center; }
+            #video { order: 1; width: 100vw; max-width: none; margin: 0.8rem -1.25rem 0; border-radius: 0; border-left: 0; border-right: 0; }
+            .hero .lb { order: 2; margin: 1.1rem 0 0; }
+            .hero .sub { order: 3; margin-top: 0.7rem; }
+            .hero .btn { order: 4; margin-top: 1.2rem; width: 100%; padding-left: 1rem; padding-right: 1rem; }
+            .hero .trust { order: 5; }
+            .video .snd { font-size: 0.78rem; min-height: 46px; padding: 0.6rem 1.2rem; }
+        }
+        /* Página 2 */
+        .st.done { background: var(--petrol); border-color: var(--petrol); color: #fff; }
+        .st.on::before { top: -1.9rem; }
+        .gain { display: inline-block; margin-top: 0.6rem; font-size: 0.85rem; font-weight: 700; color: var(--petrol); }
+        .gain::before { content: "✓"; color: var(--gold-d); font-weight: 800; margin-right: 0.45rem; }
+        .ps ul { list-style: none; display: grid; gap: 0.5rem; font-size: 0.9rem; }
+        .ps li { display: flex; gap: 0.55rem; }
+        .ps li::before { font-weight: 800; flex-shrink: 0; }
+        .ps.ok li::before { content: "✓"; color: var(--petrol); }
+        .ps.no li::before { content: "✕"; color: #a5281b; }
+        .conta { margin-top: 1.5rem; background: #fff; border: 1px solid var(--gold-border); border-radius: 18px; padding: 1.5rem; box-shadow: 0 4px 20px rgba(1,91,127,0.05); }
+        .conta h3 { font-size: 1.02rem; font-weight: 800; color: var(--petrol); text-align: center; }
+        .conta dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; margin-top: 1rem; text-align: center; }
+        .conta dl div { background: var(--petrol-light); border-radius: 14px; padding: 0.9rem 0.6rem; display: flex; flex-direction: column; justify-content: space-between; }
+        .conta dl div.d { background: var(--dark); }
+        .conta dt { font-size: 0.78rem; line-height: 1.4; }
+        .conta dd { font-size: 1.35rem; font-weight: 800; color: var(--dark); margin-top: 0.2rem; }
+        .conta .d dt { color: rgba(255,255,255,0.8); } .conta .d dd { color: var(--gold); }
+        .conta small { display: block; margin-top: 0.8rem; font-size: 0.72rem; text-align: center; }
+        #cnpj { background: #fff; }
+        .cn { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.9rem; margin-top: 2rem; }
+        .cn div { background: var(--petrol-light); border-radius: 16px; padding: 1.2rem 1rem; text-align: center; font-size: 0.85rem; line-height: 1.5; }
+        .cn b { display: block; font-weight: 800; color: var(--petrol); font-size: 0.95rem; }
+        .regra { margin-top: 1.25rem; }
+        .pl .ast { font-size: 0.7rem; margin-top: 0.9rem; }
+        @media (max-width: 720px) {
+            .cn { grid-template-columns: 1fr 1fr; }
+            .conta dl { grid-template-columns: 1fr; gap: 0.6rem; }
+            .st.on::before { top: -1.6rem; }
+            .close .btn { padding-left: 1.1rem; padding-right: 1.1rem; font-size: 0.78rem; }
+            .lb { font-size: 0.64rem; letter-spacing: 0.12em; }
+        }
+        /* Página Abrir CNPJ */
+        .err { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+        .err div { background: #fff; border-radius: 18px; border: 1px solid rgba(1,91,127,0.1); border-top: 4px solid #c0392b; padding: 1.4rem; box-shadow: 0 4px 20px rgba(1,91,127,0.06); font-size: 0.9rem; }
+        .err h3 { font-size: 1rem; font-weight: 800; color: var(--dark); margin-bottom: 0.35rem; line-height: 1.35; }
+        .err p + p { margin-top: 0.6rem; font-weight: 700; color: var(--petrol); font-size: 0.85rem; }
+        #erros { background: #fff; }
+        .who { display: inline-block; margin-top: 0.6rem; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.25rem 0.8rem; border-radius: 999px; background: var(--petrol-light); color: var(--petrol); }
+        .who.vc { background: var(--gold-light); color: #7a5a08; border: 1px solid var(--gold-border); }
+        .docs { background: #fff; border: 1px solid rgba(1,91,127,0.1); border-radius: 18px; padding: 1.5rem; margin-top: 1.5rem; }
+        .docs h3 { font-size: 1.02rem; font-weight: 800; color: var(--petrol); text-align: center; }
+        .docs ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem 1.5rem; margin-top: 1rem; font-size: 0.9rem; }
+        .docs li { display: flex; gap: 0.55rem; }
+        .docs li::before { content: "✓"; font-weight: 800; color: var(--gold-d); }
+        .docs small { display: block; text-align: center; margin-top: 1rem; font-size: 0.75rem; }
+        .one { max-width: 560px; margin: 2.6rem auto 0; }
+        .faq { max-width: 760px; margin: 2rem auto 0; display: grid; gap: 0.7rem; }
+        .faq details { background: #fff; border: 1px solid rgba(1,91,127,0.12); border-radius: 14px; }
+        .faq summary { cursor: pointer; list-style: none; padding: 1rem 1.2rem; font-weight: 700; color: var(--petrol); font-size: 0.93rem; display: flex; justify-content: space-between; gap: 1rem; line-height: 1.45; }
+        .faq summary::-webkit-details-marker { display: none; }
+        .faq summary::after { content: "+"; font-weight: 800; color: var(--gold-d); font-size: 1.2rem; line-height: 1; }
+        .faq details[open] summary::after { content: "–"; }
+        .faq summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 14px; }
+        .faq p { padding: 0 1.2rem 1.1rem; font-size: 0.9rem; }
+        #duvidas { padding-bottom: 1rem; }
+        @media (max-width: 720px) { .err, .docs ul { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<header class="hd"><div class="wrap"><img src="images/openn-logo.webp" alt="Openn Psi"></div></header>
+
+<section class="hero">
+    <div class="wrap">
+        <span class="lb">Para quem decidiu abrir o CNPJ</span>
+        <h1>Seu CNPJ aberto <em>do jeito certo</em>, desde o primeiro dia</h1>
+        <div class="video" id="video" style="background-image:url(https://i.ytimg.com/vi/ZGtz7lmhLe0/hqdefault.jpg);background-size:cover;background-position:center" data-youtube-id="ZGtz7lmhLe0">
+            <div class="ph" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>Vídeo em breve</div>
+        </div>
+        <p class="sub">A gente cuida da abertura, dos alvarás, das notas fiscais e da contabilidade. Você continua cuidando dos seus pacientes.</p>
+        <div class="trust">
+            <div><b>Grátis*</b>abertura do CNPJ</div>
+            <div><b>+500</b>profissionais atendidas</div>
+            <div><b>100% online</b>em todo o Brasil</div>
+        </div>
+        <a class="btn wa" href="#" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Quero abrir meu CNPJ</a>
+    </div>
+</section>
+
+<section id="vantagem">
+    <div class="wrap">
+        <div class="tc">
+            <span class="lb">O que muda com o CNPJ</span>
+            <h2>Mais portas abertas e <em>menos imposto</em></h2>
+            <div class="gl"></div>
+        </div>
+        <div class="cn">
+            <div><b>Clínicas</b>que pedem nota fiscal</div>
+            <div><b>Empresas</b>que contratam psicólogas</div>
+            <div><b>Planos de saúde</b>que credenciam empresas</div>
+            <div><b>Plataformas</b>de atendimento</div>
+        </div>
+        <div class="conta">
+            <h3>Exemplo: consultório que recebe R$ 10.000 por mês</h3>
+            <dl>
+                <div><dt>Impostos por mês na pessoa física</dt><dd>R$ 1.674</dd></div>
+                <div><dt>Impostos por mês com CNPJ</dt><dd>R$ 908</dd></div>
+                <div class="d"><dt>Diferença em 1 ano</dt><dd>R$ 9.195</dd></div>
+            </dl>
+            <small>Regras de 2026, sem despesas no livro caixa e sem ISS na pessoa física. No CNPJ: Simples a 6% e INSS de 11% sobre pró-labore de 28%. Não inclui a mensalidade da assessoria. O seu caso pode ser diferente: a gente simula antes de abrir.</small>
+        </div>
+    </div>
+</section>
+
+<section id="erros">
+    <div class="wrap">
+        <div class="tc">
+            <span class="lb">Antes de abrir</span>
+            <h2>4 erros que <em>custam caro</em> na abertura</h2>
+            <div class="gl"></div>
+        </div>
+        <div class="err">
+            <div><h3>Abrir como MEI</h3><p>Psicóloga não pode ser MEI, porque a profissão é regulamentada.</p><p>O caminho para quem atende sozinha costuma ser a sociedade unipessoal, sem precisar de sócio.</p></div>
+            <div><h3>Contratar contabilidade não especializada em psicologia</h3><p>Quem não conhece a área pode deixar passar pontos importantes, como a opção pelo Simples Nacional na hora da inscrição do CNPJ. Quem perde esse momento só pode pedir no próximo período de opção.</p><p>Nossa equipe é especializada em psicologia e faz a opção junto com a abertura.</p></div>
+            <div><h3>Não planejar o pró-labore</h3><p>Com pró-labore de 28% do faturamento, o imposto do Simples começa em 6%. Abaixo disso, começa em 15,5%.</p><p>A gente define e acompanha esse valor todo mês.</p></div>
+            <div><h3>Esquecer o CRP</h3><p>Empresa que tem a psicologia como atividade principal precisa ser registrada no Conselho Regional, além do seu registro pessoal.</p><p>A gente orienta você nesse registro.</p></div>
+        </div>
+    </div>
+</section>
+
+<section id="passos">
+    <div class="wrap">
+        <div class="tc">
+            <span class="lb">Passo a passo</span>
+            <h2>Do WhatsApp à <em>primeira nota fiscal</em></h2>
+            <div class="gl"></div>
+        </div>
+        <div class="steps">
+            <div class="step"><div class="n">1</div><div><h3>Conversa e simulação</h3><p>A gente entende o seu faturamento, a sua cidade e os seus planos, e mostra com números como fica o seu imposto com CNPJ.</p><span class="who">Quem faz: Você e a Openn</span></div></div>
+            <div class="step"><div class="n">2</div><div><h3>Envio dos documentos</h3><p>Você manda os documentos e assina pela internet, sem sair do consultório.</p><span class="who vc">Quem faz: Você</span></div></div>
+            <div class="step"><div class="n">3</div><div><h3>Abertura da empresa</h3><p>Contrato social, inscrição no CNPJ, inscrição na prefeitura e opção pelo Simples Nacional.</p><span class="who">Quem faz: Openn</span></div></div>
+            <div class="step"><div class="n">4</div><div><h3>Alvarás e registro no CRP</h3><p>Emissão dos alvarás que a sua cidade exige e orientação para registrar a empresa no Conselho.</p><span class="who">Quem faz: Você e a Openn</span></div></div>
+            <div class="step"><div class="n">5</div><div><h3>Tudo funcionando</h3><p>Notas fiscais, pró-labore, guias de impostos e contabilidade em dia, todo mês. E o +Clin configurado para o consultório.</p><span class="who">Quem faz: Openn</span></div></div>
+        </div>
+        <div class="docs">
+            <h3>O que você separa</h3>
+            <ul>
+                <li>Documento com foto e CPF</li>
+                <li>Carteira do CRP</li>
+                <li>Comprovante de residência</li>
+                <li>Endereço onde a empresa vai funcionar</li>
+                <li>Acesso à sua conta gov.br</li>
+                <li>Certidão de casamento, se for casada</li>
+            </ul>
+            <small>A lista pode variar conforme a prefeitura e o seu CRP. A gente confirma a sua antes de começar.</small>
+        </div>
+    </div>
+</section>
+
+<section id="clin">
+    <div class="wrap">
+        <div class="tc">
+            <span class="lb">Uma só equipe, uma só mensalidade</span>
+            <h2>Psicologia com <em>CNPJ estruturado</em></h2>
+            <div class="gl"></div>
+            <p class="sub">Num só lugar, o sistema do consultório, o contador e o financeiro, com uma equipe especializada em psicologia.</p>
+        </div>
+        <div class="one"><div class="pl main">
+            <span class="badge">Abertura grátis*</span>
+            <h3>O que está incluído</h3>
+            <ul style="margin-top:1rem">
+                <li>Abertura do CNPJ e emissão de alvarás</li>
+                <li>Emissão de notas fiscais</li>
+                <li>Contabilidade completa e apuração de impostos</li>
+                <li>Emissão das guias de impostos</li>
+                <li>Gestão de pró-labore e Fator R</li>
+                <li>Conciliação financeira e apuração de despesas</li>
+                <li>Sistema +Clin, com agenda e cadastros</li>
+            </ul>
+            <a class="btn wa" href="#" target="_blank" rel="noopener">Quero abrir meu CNPJ</a>
+            <p class="ast">*Abertura grátis ao contratar o plano Psicologia com CNPJ estruturado.</p>
+        </div></div>
+    </div>
+</section>
+
+<section id="duvidas">
+    <div class="wrap">
+        <div class="tc">
+            <span class="lb">Dúvidas comuns</span>
+            <h2>Antes de abrir, <em>é normal perguntar</em></h2>
+            <div class="gl"></div>
+        </div>
+        <div class="faq">
+            <details><summary>Preciso de um sócio?</summary><p>Não. Quem atende sozinha pode abrir uma sociedade unipessoal, com um único dono.</p></details>
+            <details><summary>Preciso ter um consultório físico?</summary><p>Não necessariamente. Quem atende online também pode abrir CNPJ, mas a empresa precisa de um endereço, e as regras mudam de cidade para cidade. A gente verifica a sua antes de abrir.</p></details>
+            <details><summary>Posso continuar atendendo pacientes particulares?</summary><p>Pode. Os atendimentos passam a ser recebidos pela empresa, com nota fiscal no lugar do recibo da pessoa física.</p></details>
+            <details><summary>O “CNPJ técnico” da Receita já serve?</summary><p>Não. Esse cadastro identifica a pessoa física para os novos tributos (CBS e IBS), mas não cria uma empresa. Você continua na tributação de pessoa física.</p></details>
+            <details><summary>E se eu tiver carnê-leão atrasado?</summary><p>Conte para a gente na primeira conversa. As pendências da pessoa física não somem com o CNPJ, e o melhor é montar um plano para as duas coisas.</p></details>
+            <details><summary>Ainda vou declarar Imposto de Renda?</summary><p>Sim. A empresa tem as obrigações dela, e você continua fazendo a sua declaração anual, agora com o pró-labore e os lucros recebidos da empresa.</p></details>
+        </div>
+    </div>
+</section>
+
+<section id="fim">
+    <div class="wrap">
+        <div class="close" style="margin-top:0">
+            <p class="t">Você já decidiu.<br><em>Agora deixa a burocracia com a gente.</em></p>
+            <a class="btn wa" href="#" target="_blank" rel="noopener">Falar com um especialista</a>
+        </div>
+    </div>
+</section>
+
+<footer>Openn Psi · <a href="politica-de-privacidade.html">Política de Privacidade</a></footer>
+
+<a class="wa-float wa" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg></a>
+
+<script>
+    var WA = 'https://wa.me/5562996550808?text=' + encodeURIComponent('Olá! Vim pela página da Openn e quero abrir o meu CNPJ com um especialista.');
+    document.querySelectorAll('a.wa').forEach(function (a) { a.href = WA; });
+    var SEM_LEGENDA = { rel: 0, playsinline: 1, iv_load_policy: 3, autoplay: 1 };
+    function semLegenda(p) { try { p.unloadModule('captions'); p.unloadModule('cc'); } catch (e) {} }
+
+    /* Vídeo principal: tenta abrir com som; se o navegador bloquear, começa mudo e liga o som no primeiro toque */
+    var v = document.getElementById('video'), id = v.getAttribute('data-youtube-id'), pronto = false;
+    if (id) {
+        v.innerHTML = '<div id="yt"></div><div class="tap" hidden></div><button type="button" class="snd" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Toque para ativar o som</button><div class="bar" role="progressbar" aria-label="Progresso do vídeo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>';
+        var bar = v.querySelector('.bar'), fill = bar.firstChild, snd = v.querySelector('.snd'), tap = v.querySelector('.tap'), player, timer, tocou = false, mudo = false;
+        function aviso(sim) { snd.hidden = !sim; tap.hidden = !sim; }
+        /* O navegador deixa abrir com som? Se não deixar, já começa mudo, sem esperar */
+        function somLiberado() {
+            try { if (navigator.getAutoplayPolicy) return navigator.getAutoplayPolicy('mediaelement') === 'allowed'; } catch (e) {}
+            try { var A = window.AudioContext || window.webkitAudioContext, c = new A(), ok = c.state === 'running'; c.close(); return ok; } catch (e) { return false; }
+        }
+        function ligarSom() {
+            if (!mudo) return;
+            mudo = false; aviso(false);
+            try { player.seekTo(0, true); player.unMute(); player.setVolume(100); player.playVideo(); semLegenda(player); } catch (e) {}
+        }
+        function somOk() { try { return !player.isMuted(); } catch (e) { return false; } }
+        function comecarMudo() {
+            if (mudo || (tocou && somOk())) return;
+            mudo = true; aviso(true);
+            player.mute(); player.playVideo();
+        }
+        snd.addEventListener('click', ligarSom);
+        ['click', 'keydown'].forEach(function (ev) {
+            document.addEventListener(ev, function (e) { if (!e.target.closest || !e.target.closest('a, #video2')) ligarSom(); });
+        });
+        function tick() {
+            try {
+                var d = player.getDuration(), t = player.getCurrentTime();
+                if (d > 0) { var p = Math.min(100, t / d * 100); fill.style.width = p + '%'; bar.setAttribute('aria-valuenow', Math.round(p)); }
+                if (mudo && !player.isMuted()) { mudo = false; aviso(false); }
+            } catch (e) {}
+        }
+        window.onYouTubeIframeAPIReady = function () {
+            pronto = true;
+            var comSom = somLiberado();
+            player = new YT.Player('yt', {
+                host: 'https://www.youtube-nocookie.com',
+                videoId: id,
+                width: '100%', height: '100%',
+                playerVars: Object.assign({ mute: comSom ? 0 : 1 }, SEM_LEGENDA),
+                events: {
+                    onReady: function (e) {
+                        e.target.getIframe().title = 'Vídeo: como abrir o seu CNPJ com a Openn';
+                        semLegenda(player);
+                        if (!comSom) { comecarMudo(); tick(); return; }
+                        player.unMute(); player.setVolume(100); player.playVideo();
+                        setTimeout(function () { var c = 1; try { c = player.getPlayerState(); } catch (x) {} setTimeout(comecarMudo, c === YT.PlayerState.BUFFERING ? 2500 : 0); }, 1500);
+                        tick();
+                    },
+                    onAutoplayBlocked: comecarMudo,
+                    onApiChange: function () { semLegenda(player); },
+                    onStateChange: function (e) {
+                        clearInterval(timer);
+                        if (e.data === YT.PlayerState.PLAYING) { tocou = true; semLegenda(player); timer = setInterval(tick, 250); }
+                        tick();
+                    }
+                }
+            });
+        };
+        var s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
+    }
+</script>
+</body>
+</html>

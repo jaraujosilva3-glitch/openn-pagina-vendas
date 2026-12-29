@@ -12,6 +12,9 @@ RewriteRule ^(clin-iniciante/?|clininiciante/)$ /clininiciante [R=301,L,NC]
 # Página +Apoio e Estrutura (com e sem o sinal de +)
 RewriteRule ^((\+|%2B)clinestrutura/?|clin-estrutura/?|clinestrutura/)$ /clinestrutura [R=301,L,NC]
 
+# Página Abrir CNPJ
+RewriteRule ^((\+|%2B)abrircnpj/?|abrir-cnpj/?|abrircnpj/)$ /abrircnpj [R=301,L,NC]
+
 # Remove .html extension from URLs
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME} !-f
